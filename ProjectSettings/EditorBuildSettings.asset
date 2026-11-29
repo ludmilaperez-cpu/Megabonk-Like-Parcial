@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Main Menu.unity
     guid: a96fea7c3ea49c84ba99069ad18266ac
   - enabled: 1
-    path: Assets/Scenes/Movement.unity
+    path: Assets/Scenes/Main Scene.unity
     guid: acdf7e5dfd2d6cc4d986ec0151f5ebad
   - enabled: 1
     path: Assets/Scenes/Credits.unity
