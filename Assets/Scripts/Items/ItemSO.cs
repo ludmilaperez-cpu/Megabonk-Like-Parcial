@@ -13,6 +13,12 @@ public class ItemSO : ScriptableObject
     [TextArea(2, 5)]
     [Tooltip("Descripcion que se muestra en la store al tocar Desc.")]
     public string desc;
+    [Header("Traduccion (IDs de la hoja de localizacion)")]
+    [Tooltip("ID del nombre en la hoja. Si esta vacio o no existe, se usa itemName")]
+    public string nameKey;
+    [Tooltip("ID de la descripcion en la hoja. Si esta vacio o no existe, se usa desc")]
+    public string descKey;
+
     public Sprite icon;
 
     [Tooltip("Cuanto modifica el stat (ej: +2 de velocidad)")]

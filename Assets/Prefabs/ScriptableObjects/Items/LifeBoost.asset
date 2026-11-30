@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: LifeBoost
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   id: LifeBoost
+  nameKey: ID_LifeBoost_Name
+  descKey: ID_LifeBoost_Desc
   itemName: hierba de gato
   desc: "Hierba para gatos: Muy adictiva, me revilatiza cada que la consumo, de donde
     vengo la prohibieron porque las generaciones mayores gastaban todos los ahorros

@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: SpeedBoost
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   id: SpeedBoost
+  nameKey: ID_SpeedBoost_Name
+  descKey: ID_SpeedBoost_Desc
   itemName: Raton de juguete
   desc: 'Raton: Aun siendo falsos hacen que quiera perseguirlos aun mas, en la ciudad
     desgraciadamente se hizo ilegal cazar ratones luego de que lograran conseguir
