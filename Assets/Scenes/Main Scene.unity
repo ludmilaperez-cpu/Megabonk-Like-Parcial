@@ -36982,9 +36982,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75cac6ca7a764d7458cf92360578d7be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InitializateAd
-  androidGameId: 800425059
-  iosGameId: 800425059
-  isTesting: 1
+  androidAppKey: 2a21a60c5
+  iosAppKey: 
 --- !u!114 &345287117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36997,8 +36996,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c306abdaa86fd174ba4719ec35f3844e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AdsRewarded
-  androidAdUnitId: BP_Rewarded_Android
-  iosAdUnitId: BP_Rewarded_Android
+  androidAdUnitId: dgah91u6k8gw2ebp
+  iosAdUnitId: 
   coinMultiplier: 1.75
 --- !u!114 &345287118
 MonoBehaviour:
@@ -117241,9 +117240,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75cac6ca7a764d7458cf92360578d7be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InitializateAd
-  androidGameId: 800425059
-  iosGameId: 800425059
-  isTesting: 1
+  androidAppKey: 2a21a60c5
+  iosAppKey: 
 --- !u!4 &1162972056
 Transform:
   m_ObjectHideFlags: 0

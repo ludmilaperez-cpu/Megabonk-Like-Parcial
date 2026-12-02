@@ -21,7 +21,23 @@ public class AdManager : MonoBehaviour
         }
     }
 
-    private void Start()
+    private void OnEnable()
+    {
+        if (initializeAds != null)
+        {
+            initializeAds.OnLevelPlayInitialized += HandleInitialized;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (initializeAds != null)
+        {
+            initializeAds.OnLevelPlayInitialized -= HandleInitialized;
+        }
+    }
+
+    private void HandleInitialized()
     {
         if (rewardedAds != null)
         {
@@ -34,6 +50,7 @@ public class AdManager : MonoBehaviour
         if (rewardedAds != null)
         {
             rewardedAds.ShowRewardedAd();
+
         }
         else
         {

@@ -1,13 +1,15 @@
 using UnityEngine;
-using UnityEngine.Advertisements;
+using Unity.Services.LevelPlay;
 
-public class AdsRewarded : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShowListener
+public class AdsRewarded : MonoBehaviour
 {
     [SerializeField] private string androidAdUnitId;
     [SerializeField] private string iosAdUnitId;
     [SerializeField] private float coinMultiplier = 1.75f;
 
+    private LevelPlayRewardedAd rewardedAd;
     private string adUnitId;
+    private bool rewardGrantedThisShow;
 
     private void Awake()
     {
@@ -16,78 +18,121 @@ public class AdsRewarded : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShowLi
 #elif UNITY_ANDROID || UNITY_EDITOR
         adUnitId = androidAdUnitId;
 #endif
-    }
 
-    public void LoadRewardedAd()
-    {
         if (string.IsNullOrEmpty(adUnitId))
         {
             Debug.LogWarning("AdUnitId está vacío en AdsRewarded.");
             return;
         }
 
-        Advertisement.Load(adUnitId, this);
+        rewardedAd = new LevelPlayRewardedAd(adUnitId);
+
+        rewardedAd.OnAdLoaded += OnAdLoaded;
+        rewardedAd.OnAdLoadFailed += OnAdLoadFailed;
+        rewardedAd.OnAdDisplayed += OnAdDisplayed;
+        rewardedAd.OnAdDisplayFailed += OnAdDisplayFailed;
+        rewardedAd.OnAdRewarded += OnAdRewarded;
+        rewardedAd.OnAdClosed += OnAdClosed;
+    }
+
+    public void LoadRewardedAd()
+    {
+        if (rewardedAd == null) return;
+        rewardedAd.LoadAd();
     }
 
     public void ShowRewardedAd()
     {
-        Time.timeScale = 0f;
-        Advertisement.Show(adUnitId, this);
+        if (rewardedAd == null || !rewardedAd.IsAdReady())
+        {
+            Debug.LogWarning("Rewarded Ad no está listo todavía.");
+            LoadRewardedAd();
+            return;
+        }
+
+        rewardGrantedThisShow = false;
+        
+        rewardedAd.ShowAd();
     }
 
     private void RestoreTimeScaleAfterAd()
     {
-        bool isPlaying = GameManager.instance != null && GameManager.instance.GetCurrentState() == GameManager.GameState.Playing;
+        bool isPlaying = GameManager.instance != null &&
+                         GameManager.instance.GetCurrentState() == GameManager.GameState.Playing;
 
         Time.timeScale = isPlaying ? 1f : 0f;
     }
 
-    #region LoadCallbacks
-
-    public void OnUnityAdsAdLoaded(string placementId)
+    private void OnAdLoaded(LevelPlayAdInfo adInfo)
     {
         Debug.Log("Rewarded Ad Loaded");
     }
 
-    public void OnUnityAdsFailedToLoad(string placementId, UnityAdsLoadError error, string message)
+    private void OnAdLoadFailed(LevelPlayAdError error)
     {
-        Debug.LogError($"Failed To Load Ad: {error} - {message}");
+        Debug.LogError($"Failed To Load Ad: {error.ErrorCode} - {error.ErrorMessage}");
     }
 
-    #endregion
-
-    #region ShowCallbacks
-
-    public void OnUnityAdsShowFailure(string placementId, UnityAdsShowError error, string message)
+    private void OnAdDisplayed(LevelPlayAdInfo adInfo)
     {
-        Debug.LogError($"Show Ad Failed: {error} - {message}");
+        Debug.Log("Ad Displayed - TimeScale = " + Time.timeScale);
+    }
+
+
+    private void OnAdDisplayFailed(LevelPlayAdInfo adInfo, LevelPlayAdError error)
+    {
+        Debug.LogError($"Show Ad Failed: {error.ErrorCode} - {error.ErrorMessage}");
         RestoreTimeScaleAfterAd();
         LoadRewardedAd();
     }
 
-    public void OnUnityAdsShowStart(string placementId)
+    private void OnAdRewarded(LevelPlayAdInfo adInfo, LevelPlayReward reward)
     {
-        Debug.Log("Ad Started");
-        Time.timeScale = 0f;
-    }
+        if (rewardGrantedThisShow) return;
+        rewardGrantedThisShow = true;
 
-    public void OnUnityAdsShowClick(string placementId)
-    {
-        Debug.Log("Ad Clicked");
-    }
+        PlayerCollector collector = FindObjectOfType<PlayerCollector>();
 
-    public void OnUnityAdsShowComplete(string placementId, UnityAdsShowCompletionState showCompletionState)
-    {
-        if (placementId == adUnitId && showCompletionState == UnityAdsShowCompletionState.COMPLETED)
+        if (collector == null)
         {
-            Debug.Log($"[Debug] Anuncio completado: multiplicar monedas por x{coinMultiplier}");
+            Debug.LogWarning("No se encontró PlayerCollector.");
+            return;
         }
 
+        float multiplier = Random.Range(1.3f, 2.3f);
+
+        float currentCoins = collector.LastRunCoins;
+
+        float bonusCoins = currentCoins * (multiplier - 1f);
+
+        EventManager.RaiseCoinsChanged(
+    SaveManager.LastLoadedGameData.coins + bonusCoins);
+
+        Debug.Log(
+            $"Reward obtenido. Monedas: {currentCoins} | " +
+            $"Multiplicador: x{multiplier:F2} | " +
+            $"Bonus: {bonusCoins:F0}"
+        );
+    }
+
+    private void OnAdClosed(LevelPlayAdInfo adInfo)
+    {
+        Debug.Log("Ad Closed");
         RestoreTimeScaleAfterAd();
         LoadRewardedAd();
     }
 
-    #endregion
-}
+    private void OnDestroy()
+    {
+        if (rewardedAd == null) return;
 
+        rewardedAd.OnAdLoaded -= OnAdLoaded;
+        rewardedAd.OnAdLoadFailed -= OnAdLoadFailed;
+        rewardedAd.OnAdDisplayed -= OnAdDisplayed;
+        rewardedAd.OnAdDisplayFailed -= OnAdDisplayFailed;
+        rewardedAd.OnAdRewarded -= OnAdRewarded;
+        rewardedAd.OnAdClosed -= OnAdClosed;
+        rewardedAd.Dispose();
+    }
+}
 

@@ -19,13 +19,13 @@ public class GameOverButtons : MonoBehaviour
 
     public void WatchAd()
     {
+        Time.timeScale = 1f;
+
+        Debug.Log("WatchAd pulsado. TimeScale = " + Time.timeScale);
+
         if (AdManager.instance != null)
         {
             AdManager.instance.ShowRewardedAd();
-        }
-        else
-        {
-            Debug.LogWarning("AdManager.instance no encontrado en la escena.");
         }
     }
 }

@@ -1,37 +1,53 @@
+using System;
 using UnityEngine;
-using UnityEngine.Advertisements;
+using Unity.Services.LevelPlay;
 
-public class InitializateAd : MonoBehaviour, IUnityAdsInitializationListener
+public class InitializateAd : MonoBehaviour
 {
-    [SerializeField] private string androidGameId;
-    [SerializeField] private string iosGameId;
-    [SerializeField] private bool isTesting;
+    [SerializeField] private string androidAppKey;
+    [SerializeField] private string iosAppKey;
 
-    private string gameId;
+    public event Action OnLevelPlayInitialized;
+
+    private string appKey;
 
     private void Awake()
     {
 #if UNITY_IOS
-        gameId = iosGameId;
-#elif UNITY_ANDROID
-        gameId = androidGameId;
-#elif UNITY_EDITOR
-        gameId = androidGameId;
+        appKey = iosAppKey;
+#elif UNITY_ANDROID || UNITY_EDITOR
+        appKey = androidAppKey;
 #endif
+    }
 
-        if (!Advertisement.isInitialized && Advertisement.isSupported)
+    private void Start()
+    {
+        if (string.IsNullOrEmpty(appKey))
         {
-            Advertisement.Initialize(gameId, isTesting, this);
+            Debug.LogWarning("AppKey está vacío en InitializateAd.");
+            return;
         }
+
+        LevelPlay.OnInitSuccess += HandleInitSuccess;
+        LevelPlay.OnInitFailed += HandleInitFailed;
+
+        LevelPlay.Init(appKey);
     }
 
-    public void OnInitializationComplete()
+    private void HandleInitSuccess(LevelPlayConfiguration config)
     {
-        Debug.Log("Ads Initialized...");
+        Debug.Log("LevelPlay Initialized...");
+        OnLevelPlayInitialized?.Invoke();
     }
 
-    public void OnInitializationFailed(UnityAdsInitializationError error, string message)
+    private void HandleInitFailed(LevelPlayInitError error)
     {
-        Debug.LogError($"Ads Initialization Failed: {error} - {message}");
+        Debug.LogError($"LevelPlay Init Failed: {error.ErrorCode} - {error.ErrorMessage}");
+    }
+
+    private void OnDestroy()
+    {
+        LevelPlay.OnInitSuccess -= HandleInitSuccess;
+        LevelPlay.OnInitFailed -= HandleInitFailed;
     }
 }
