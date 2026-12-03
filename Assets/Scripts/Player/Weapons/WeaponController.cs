@@ -10,6 +10,15 @@ public class WeaponController : MonoBehaviour
 
     protected float currentCooldown, currentSpawnInterval;
 
+    protected virtual bool IsGameplayBlocked()
+    {
+        bool adShowing = AdsRewarded.Instance != null && AdsRewarded.Instance.IsAdShowing;
+        bool notPlaying = GameManager.instance != null &&
+                          GameManager.instance.GetCurrentState() != GameManager.GameState.Playing;
+
+        return adShowing || notPlaying;
+    }
+
     protected virtual void Start()
     {
         currentCooldown = cooldown;
@@ -17,6 +26,9 @@ public class WeaponController : MonoBehaviour
 
     protected virtual void Update()
     {
+        if (IsGameplayBlocked())
+            return;
+
         currentCooldown -= Time.deltaTime;
 
         if (currentCooldown <= 0)
@@ -29,5 +41,4 @@ public class WeaponController : MonoBehaviour
     {
         currentCooldown = cooldown;
     }
-
 }

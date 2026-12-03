@@ -1,16 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
 #region Strategy
-public interface IEnemyStrategy //Strategy, define comportamiento generico que ejecuta el enemigo
-
+public interface IEnemyStrategy
 {
     void Execute(Enemy enemy);
 }
 
-public class ChaseStrategy : IEnemyStrategy //estrategia de persecucion. hace que el enemigo se mueva hacia el jugador.
-
+public class ChaseStrategy : IEnemyStrategy
 {
     public void Execute(Enemy enemy)
     {
@@ -18,7 +15,7 @@ public class ChaseStrategy : IEnemyStrategy //estrategia de persecucion. hace qu
     }
 }
 
-public class AttackStrategy : IEnemyStrategy //de ataque
+public class AttackStrategy : IEnemyStrategy
 {
     public void Execute(Enemy enemy)
     {
@@ -26,6 +23,7 @@ public class AttackStrategy : IEnemyStrategy //de ataque
     }
 }
 #endregion
+
 public class Enemy : MonoBehaviour
 {
     [SerializeField] float _health;
@@ -33,7 +31,7 @@ public class Enemy : MonoBehaviour
 
     public EnemyType enemyType;
 
-    [Header("Flyweight - Shared Enemy Data")] //flyweight, los datos compartidos por los enemigos se almacenan en un ScriptableObject para evitar duplicar info                                       
+    [Header("Flyweight - Shared Enemy Data")]
     [SerializeField] private EnemyData enemyData;
     [Header("Look Up Table")]
     [SerializeField] private int enemyLevel = 0;
@@ -47,7 +45,7 @@ public class Enemy : MonoBehaviour
     [Range(0f, 1f)]
     private float experienceDropChance = 0.6f;
 
-    private int[] damageTable = //Look Up Table, almacena el daño segun el nivel del enemigo.
+    private int[] damageTable =
     {
         20,
         40,
@@ -56,13 +54,13 @@ public class Enemy : MonoBehaviour
         120
     };
     private int[] healthTable =
-{
-    50,
-    100,
-    150,
-    250,
-    350
-};
+    {
+        50,
+        100,
+        150,
+        250,
+        350
+    };
 
     private Transform player;
     private PlayerController playerController;
@@ -74,20 +72,26 @@ public class Enemy : MonoBehaviour
     private ChaseStrategy chaseStrategy;
     private AttackStrategy attackStrategy;
 
+    private bool IsBlocked()
+    {
+        bool adShowing = AdsRewarded.Instance != null && AdsRewarded.Instance.IsAdShowing;
+        bool notPlaying = GameManager.instance != null &&
+                          GameManager.instance.GetCurrentState() != GameManager.GameState.Playing;
+
+        return player == null || playerController == null || playerController.IsDead || adShowing || notPlaying;
+    }
+
     void StartSetup()
     {
         _currentHealth = _health;
 
-
-        // Busca el PlayerController directamente: la camara tambien tiene el tag Player
         if (playerController == null) playerController = FindFirstObjectByType<PlayerController>();
         if (playerController != null) player = playerController.transform;
 
-        chaseStrategy = new ChaseStrategy(); //inicia estrategias enemigos
+        chaseStrategy = new ChaseStrategy();
         attackStrategy = new AttackStrategy();
 
-        damage = damageTable[Mathf.Clamp(enemyLevel, 0, damageTable.Length - 1)]; //daño segun el lvl de la tabla
-
+        damage = damageTable[Mathf.Clamp(enemyLevel, 0, damageTable.Length - 1)];
 
         currentStrategy = chaseStrategy;
     }
@@ -99,32 +103,27 @@ public class Enemy : MonoBehaviour
 
     void Update()
     {
-        if (player == null)
+        if (IsBlocked())
             return;
 
-        UpdateStrategy(); //que comportamiento usar?
-
+        UpdateStrategy();
         currentStrategy?.Execute(this);
     }
 
     void UpdateStrategy()
     {
-        float distance = Vector3.Distance( //si el jugador esta cerca ataca si esta lejos lo persigue
-            transform.position,player.position);
+        float distance = Vector3.Distance(
+            transform.position, player.position);
 
         if (distance <= enemyData.attackRange) currentStrategy = attackStrategy;
-
         else currentStrategy = chaseStrategy;
     }
 
     public void Move()
     {
         Vector3 seekDirection = (player.position - transform.position).normalized;
-
         Vector3 separationDirection = GetSeparationForce();
-
         Vector3 finalDirection = (seekDirection + separationDirection).normalized;
-
         finalDirection.y = 0f;
 
         transform.position += finalDirection * enemyData.moveSpeed * Time.deltaTime;
@@ -132,8 +131,7 @@ public class Enemy : MonoBehaviour
         if (finalDirection.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(finalDirection);
-
-            transform.rotation = Quaternion.Slerp(transform.rotation,targetRotation,enemyData.rotationSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, enemyData.rotationSpeed * Time.deltaTime);
         }
     }
 
@@ -151,22 +149,19 @@ public class Enemy : MonoBehaviour
 
     Vector3 GetSeparationForce()
     {
-        Collider[] nearbyEnemies = Physics.OverlapSphere(transform.position,enemyData.separationRadius);
-
+        Collider[] nearbyEnemies = Physics.OverlapSphere(transform.position, enemyData.separationRadius);
         Vector3 separation = Vector3.zero;
 
         foreach (Collider col in nearbyEnemies)
         {
-            if (col.gameObject == gameObject) 
+            if (col.gameObject == gameObject)
                 continue;
 
             if (!col.CompareTag("Enemy"))
                 continue;
 
             Vector3 diff = transform.position - col.transform.position;
-
             diff.y = 0f;
-
             float distance = diff.magnitude;
 
             if (distance <= 0.001f)
@@ -190,7 +185,7 @@ public class Enemy : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, enemyData.separationRadius);
 
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position,enemyData.personalSpace);
+        Gizmos.DrawWireSphere(transform.position, enemyData.personalSpace);
     }
 
     private void DisableSetup()
@@ -219,42 +214,37 @@ public class Enemy : MonoBehaviour
             Die();
         }
     }
+
     public void SetLevel(int level)
     {
         enemyLevel = Mathf.Clamp(level, 0, damageTable.Length - 1);
-
         damage = damageTable[enemyLevel];
 
         Debug.Log("Enemy Level: " + enemyLevel +
                  " Damage: " + damage);
     }
 
-    public void Die() //al morir...
+    public void Die()
     {
         DropExperience();
-
         DropCoin();
-
         ItemDropper.TryDrop(transform.position);
-
         DisableSetup();
-
         EnemyFactory.Instance.ReturnObject(this, enemyType);
     }
 
     private void DropExperience()
     {
-        //70% de probabilidad de soltar experiencia, si el numero es mayor a la probabilidad no se genera un orb
         if (Random.value > experienceDropChance)
             return;
 
         if (experienceOrbPrefab == null)
             return;
 
-        Object orb = ObjectFactory.Instance.GetObject(experienceOrbPrefab.GetComponent<Object>().objectType); //instancia la orbe en donde murio el enemigo
+        Object orb = ObjectFactory.Instance.GetObject(experienceOrbPrefab.GetComponent<Object>().objectType);
         orb.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
- 
-        ExperienceOrb experienceOrb = orb.GetComponent<ExperienceOrb>(); //obtiene el componente ExperienceOrb para asignarle cuanta experiencia dara
+
+        ExperienceOrb experienceOrb = orb.GetComponent<ExperienceOrb>();
 
         if (experienceOrb != null)
         {
@@ -262,14 +252,11 @@ public class Enemy : MonoBehaviour
         }
     }
 
-
     private void DropCoin()
     {
-        
         if (coinPrefab == null)
             return;
 
-        //instancia la moneda donde murio el enemigo
         Object coin = ObjectFactory.Instance.GetObject(coinPrefab.GetComponent<Object>().objectType);
         coin.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
 

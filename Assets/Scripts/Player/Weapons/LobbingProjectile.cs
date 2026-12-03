@@ -6,7 +6,6 @@ public class LobbingProjectile : BulletController
 {
     [SerializeField] float _angle;
     [SerializeField] float _explosionRange;
-    //[SerializeField] private GameObject impactEffectPrefab; //a
 
     private Vector3 _startPos;
     private bool _drawExplosion;
@@ -38,6 +37,9 @@ public class LobbingProjectile : BulletController
 
     protected override void Update()
     {
+        if (IsGameplayBlocked())
+            return;
+
         if (_canMove)
         {
             StartSetup();
@@ -52,16 +54,16 @@ public class LobbingProjectile : BulletController
         {
             _drawExplosion = true;
 
-            if (impactEffectPrefab != null) //a
+            if (impactEffectPrefab != null)
             {
                 CollisionEffect();
             }
 
-            Collider[] enemies = Physics.OverlapSphere(transform.position,_explosionRange,_colliderLayer);
+            Collider[] enemies = Physics.OverlapSphere(transform.position, _explosionRange, _colliderLayer);
 
             for (int i = 0; i < enemies.Length; i++)
             {
-                if (enemies[i].TryGetComponent<Enemy>(out Enemy enemy)) //a
+                if (enemies[i].TryGetComponent<Enemy>(out Enemy enemy))
                 {
                     enemy.TakeDamage(_damage);
                 }
@@ -74,7 +76,6 @@ public class LobbingProjectile : BulletController
 
             BulletFactory.Instance.ReturnObject(this, bulletType);
         }
-
     }
 
     private void CalculatePath(Vector3 targetPos, float angle, out float v0, out float time)
@@ -97,12 +98,14 @@ public class LobbingProjectile : BulletController
 
         while (t < time)
         {
-            float x = v0 * t * Mathf.Cos(angle);
-            float y = v0 * t * Mathf.Sin(angle) - 0.5f * -Physics.gravity.y * Mathf.Pow(t, 2);
-            transform.position = _startPos + dir * x + Vector3.up * y;
+            if (!IsGameplayBlocked())
+            {
+                float x = v0 * t * Mathf.Cos(angle);
+                float y = v0 * t * Mathf.Sin(angle) - 0.5f * -Physics.gravity.y * Mathf.Pow(t, 2);
+                transform.position = _startPos + dir * x + Vector3.up * y;
 
-            // Quizá para influenciar la velocidad de la bala convenga poner un multiplicador basado en la velocidad de disparo del player?
-            t += Time.deltaTime * (1 + (_speed / 10));
+                t += Time.deltaTime * (1 + (_speed / 10));
+            }
 
             yield return null;
         }
@@ -126,6 +129,5 @@ public class LobbingProjectile : BulletController
 
         Gizmos.color = Color.hotPink;
         Gizmos.DrawSphere(transform.position, _explosionRange);
-
     }
 }

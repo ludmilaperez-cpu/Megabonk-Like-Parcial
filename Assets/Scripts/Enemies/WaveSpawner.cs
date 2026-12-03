@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 
 public class WaveSpawner : MonoBehaviour
-{ //crear enemigos cerca del player y fuera de la camara
+{
     [SerializeField] private Transform player;
     [SerializeField] private Camera mainCamera;
     [SerializeField] private float spawnRadius = 20f;
@@ -12,11 +12,20 @@ public class WaveSpawner : MonoBehaviour
 
     private float countdown;
     private bool readyToCountDown;
+    private Coroutine spawnWaveCoroutine;
 
-    private void Start() //inicia oleada con enemigos
+    private bool IsBlocked()
+    {
+        bool adShowing = AdsRewarded.Instance != null && AdsRewarded.Instance.IsAdShowing;
+        bool notPlaying = GameManager.instance != null &&
+                          GameManager.instance.GetCurrentState() != GameManager.GameState.Playing;
+
+        return adShowing || notPlaying;
+    }
+
+    private void Start()
     {
         readyToCountDown = true;
-
         countdown = 1f;
 
         for (int i = 0; i < waves.Length; i++)
@@ -25,8 +34,19 @@ public class WaveSpawner : MonoBehaviour
         }
     }
 
-    private void Update() //si ya no hay oleadas termina el sist
+    private void Update()
     {
+        if (IsBlocked())
+        {
+            if (spawnWaveCoroutine != null)
+            {
+                StopCoroutine(spawnWaveCoroutine);
+                spawnWaveCoroutine = null;
+                readyToCountDown = true;
+            }
+            return;
+        }
+
         if (currentWaveIndex >= waves.Length)
         {
             Debug.Log("You survived every wave");
@@ -38,19 +58,16 @@ public class WaveSpawner : MonoBehaviour
             countdown -= Time.deltaTime;
         }
 
-        if (countdown <= 0) //nueva oleada
+        if (countdown <= 0)
         {
             readyToCountDown = false;
-
-            StartCoroutine(SpawnWave());
-
+            spawnWaveCoroutine = StartCoroutine(SpawnWave());
             countdown = waves[currentWaveIndex].timeToNextWave;
         }
 
-        if (waves[currentWaveIndex].enemiesLeft <= 0) //comprueba si los enemigos fueron eliminados
+        if (waves[currentWaveIndex].enemiesLeft <= 0)
         {
             Debug.Log("Pasaste de wave");
-
             currentWaveIndex++;
 
             if (currentWaveIndex < waves.Length)
@@ -60,15 +77,18 @@ public class WaveSpawner : MonoBehaviour
         }
     }
 
-    private IEnumerator SpawnWave() //oleada actual y genera enemigos de oleada, busca punto fuera de la camara 
+    private IEnumerator SpawnWave()
     {
         Wave wave = waves[currentWaveIndex];
 
-        for (int i = 0; i < wave.enemyCount; i++) 
+        for (int i = 0; i < wave.enemyCount; i++)
         {
+            if (IsBlocked())
+                yield break;
+
             Vector3 spawnPos = GetSpawnPositionOutsideView();
 
-            Enemy enemyObj = EnemyFactory.Instance.GetObject(wave.enemyPrefab.GetComponent<Enemy>().enemyType); //instancia la orbe en donde murio el enemigo
+            Enemy enemyObj = EnemyFactory.Instance.GetObject(wave.enemyPrefab.GetComponent<Enemy>().enemyType);
             enemyObj.transform.SetPositionAndRotation(spawnPos, Quaternion.identity);
 
             if (enemyObj != null)
@@ -76,19 +96,21 @@ public class WaveSpawner : MonoBehaviour
                 int level = currentWaveIndex / 2;
                 enemyObj.SetLevel(level);
             }
+
             yield return new WaitForSeconds(wave.timeToNextEnemy);
         }
+
+        spawnWaveCoroutine = null;
     }
 
-    private Vector3 GetSpawnPositionOutsideView() //sigue generando puntos aleatorios hasta encontrar uno q no este en pantalla
+    private Vector3 GetSpawnPositionOutsideView()
     {
         Vector3 spawnPosition;
 
         do
         {
-            Vector2 randomCircle =Random.insideUnitCircle.normalized *spawnRadius;
-
-            spawnPosition = player.position + new Vector3(randomCircle.x,0,randomCircle.y);
+            Vector2 randomCircle = Random.insideUnitCircle.normalized * spawnRadius;
+            spawnPosition = player.position + new Vector3(randomCircle.x, 0, randomCircle.y);
         }
         while (IsVisible(spawnPosition));
 
@@ -97,7 +119,7 @@ public class WaveSpawner : MonoBehaviour
 
     private bool IsVisible(Vector3 worldPosition)
     {
-        Vector3 viewportPos = mainCamera.WorldToViewportPoint(worldPosition); //comprueba si esta dentro de la pantallas
+        Vector3 viewportPos = mainCamera.WorldToViewportPoint(worldPosition);
 
         return viewportPos.z > 0 &&
                viewportPos.x > 0 &&
@@ -111,13 +133,9 @@ public class WaveSpawner : MonoBehaviour
 public class Wave
 {
     public GameObject enemyPrefab;
-
     public int enemyCount = 10;
-
     public float timeToNextEnemy = 1f;
-
     public float timeToNextWave = 5f;
-
     [HideInInspector]
     public int enemiesLeft;
 }

@@ -5,13 +5,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
-
 [RequireComponent(typeof(AudioSource))]
-
 public class PlayerController : MonoBehaviour, IPlayerEvents
 {
-    private Vector2 _input;         
-    private Vector2 _keyboardInput;  
+    private Vector2 _input;
+    private Vector2 _keyboardInput;
     [Tooltip("Joystick virtual en pantalla. Si se deja vacio se busca solo en la escena")]
     [SerializeField] Terresquall.VirtualJoystick _joystick;
     [SerializeField] CharacterController _charController;
@@ -27,11 +25,11 @@ public class PlayerController : MonoBehaviour, IPlayerEvents
     [SerializeField] float _rotationSpeed = 500f;
     private Camera _mainCamera;
 
-    [SerializeField] float _speed; 
+    [SerializeField] float _speed;
 
     public float Speed { get; set; }
 
-    [SerializeField] float _maxHealth = 100f; 
+    [SerializeField] float _maxHealth = 100f;
     public float MaxHealth { get; set; }
     public float CurrentHealth { get; set; }
 
@@ -94,14 +92,15 @@ public class PlayerController : MonoBehaviour, IPlayerEvents
         CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
         if (CurrentHealth <= 0f) Die();
     }
+
     private void PlayHurtSound()
     {
         if (_audioSource == null || _hurtClip == null) return;
 
-        _audioSource.pitch = _randomizePitch? UnityEngine.Random.Range(_pitchRange.x, _pitchRange.y): 1f;
-
+        _audioSource.pitch = _randomizePitch ? UnityEngine.Random.Range(_pitchRange.x, _pitchRange.y) : 1f;
         _audioSource.PlayOneShot(_hurtClip);
     }
+
     private void Die()
     {
         IsDead = true;
@@ -117,17 +116,25 @@ public class PlayerController : MonoBehaviour, IPlayerEvents
     private int _jumpCount;
     [SerializeField] int _maxJumpCount;
 
+    private bool IsBlocked()
+    {
+        bool adShowing = AdsRewarded.Instance != null && AdsRewarded.Instance.IsAdShowing;
+        bool notPlaying = GameManager.instance != null &&
+                          GameManager.instance.GetCurrentState() != GameManager.GameState.Playing;
+
+        return IsDead || adShowing || notPlaying;
+    }
+
     private void Awake()
     {
         _charController = GetComponent<CharacterController>();
         _mainCamera = Camera.main;
         if (_joystick == null) _joystick = FindFirstObjectByType<Terresquall.VirtualJoystick>(FindObjectsInactive.Include);
         ResetStats();
-        UpgradeManager.ApplyTo(this); 
+        UpgradeManager.ApplyTo(this);
         CurrentHealth = MaxHealth;
     }
 
-    // Debug temporal muestra los stats actuales arriba a la izquierda (borrar cuando haya UI de vida)
     private void OnGUI()
     {
         GUI.Label(new Rect(10, 10, 400, 25), $"Vida: {CurrentHealth} / {MaxHealth}");
@@ -138,6 +145,9 @@ public class PlayerController : MonoBehaviour, IPlayerEvents
 
     private void Update()
     {
+        if (IsBlocked())
+            return;
+
         ReadInput();
         ApplyRotation();
         ApplyGravity();
@@ -158,13 +168,11 @@ public class PlayerController : MonoBehaviour, IPlayerEvents
         _direction.y = _velocity;
     }
 
-    // Si el joystick se esta usando manda el joystick; si no, el teclado
     private void ReadInput()
     {
         Vector2 joystickInput = (_joystick != null && _joystick.isActiveAndEnabled) ? _joystick.GetAxis() : Vector2.zero;
         _input = joystickInput.sqrMagnitude > 0f ? Vector2.ClampMagnitude(joystickInput, 1f) : _keyboardInput;
 
-        // Sin input el player se queda quieto (solo conserva la gravedad en Y)
         if (_input.sqrMagnitude == 0f)
         {
             _direction.x = 0f;
@@ -189,25 +197,25 @@ public class PlayerController : MonoBehaviour, IPlayerEvents
 
     public void Move(InputAction.CallbackContext context)
     {
+        if (IsBlocked()) return;
         _keyboardInput = context.ReadValue<Vector2>();
     }
 
     public void Jump(InputAction.CallbackContext context)
     {
+        if (IsBlocked()) return;
         if (!context.started) return;
         TryJump();
     }
 
-    // Salto en si: lo usan el teclado (Jump) y el boton de salto en pantalla (MobileJumpButton)
     public void TryJump()
     {
+        if (IsBlocked()) return;
         if (!IsGrounded() && _jumpCount >= _maxJumpCount) return;
         if (_jumpCount == 0) StartCoroutine(WaitForLanding());
 
         _jumpCount++;
-
         _velocity = _jumpPower;
-        //_velocity = _jumpPower / _jumpCount;
     }
 
     private IEnumerator WaitForLanding()

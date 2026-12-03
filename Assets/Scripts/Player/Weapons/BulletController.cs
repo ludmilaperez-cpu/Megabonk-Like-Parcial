@@ -8,7 +8,7 @@ public class BulletController : MonoBehaviour
     [SerializeField] protected float _maxLifetime;
     [SerializeField] protected Transform _target;
     [SerializeField] protected float _hitRange;
-    [SerializeField] protected GameObject impactEffectPrefab; //a
+    [SerializeField] protected GameObject impactEffectPrefab;
 
     protected float _speed;
     protected float _damage;
@@ -16,9 +16,17 @@ public class BulletController : MonoBehaviour
 
     protected bool _canMove;
 
+    protected bool IsGameplayBlocked()
+    {
+        bool adShowing = AdsRewarded.Instance != null && AdsRewarded.Instance.IsAdShowing;
+        bool notPlaying = GameManager.instance != null &&
+                          GameManager.instance.GetCurrentState() != GameManager.GameState.Playing;
+
+        return adShowing || notPlaying;
+    }
+
     protected virtual void StartSetup()
     {
-
         StartCoroutine(Shoot(_direction, _speed, _maxLifetime));
     }
 
@@ -29,6 +37,9 @@ public class BulletController : MonoBehaviour
 
     protected virtual void Update()
     {
+        if (IsGameplayBlocked())
+            return;
+
         if (_canMove)
         {
             StartSetup();
@@ -41,7 +52,7 @@ public class BulletController : MonoBehaviour
 
         if (currentTarget != null)
         {
-            if (currentTarget.TryGetComponent<Enemy>(out Enemy enemy)) //a
+            if (currentTarget.TryGetComponent<Enemy>(out Enemy enemy))
             {
                 enemy.TakeDamage(_damage);
             }
@@ -88,9 +99,12 @@ public class BulletController : MonoBehaviour
 
         while (t < time)
         {
-            transform.position += dir.normalized * speed * Time.deltaTime;
+            if (!IsGameplayBlocked())
+            {
+                transform.position += dir.normalized * speed * Time.deltaTime;
+                t += Time.deltaTime;
+            }
 
-            t += Time.deltaTime;
             yield return null;
         }
 

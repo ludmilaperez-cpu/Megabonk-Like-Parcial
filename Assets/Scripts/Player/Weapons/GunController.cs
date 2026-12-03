@@ -19,20 +19,29 @@ public class GunController : WeaponController
     [SerializeField] private bool _randomizePitch = true;
     [SerializeField] private Vector2 _pitchRange = new Vector2(0.94f, 1.08f);
 
+    private Coroutine multipleShootingRoutine;
+
+    protected override bool IsGameplayBlocked()
+    {
+        bool playerDead = _playerController != null && _playerController.IsDead;
+        return playerDead || base.IsGameplayBlocked();
+    }
+
     protected override void Start()
     {
         base.Start();
 
-        _playerController.OnModifyStats += QuantityUpdate;
+        if (_playerController == null) _playerController = GetComponentInParent<PlayerController>();
+        if (_targettingSystem == null && _playerController != null) _targettingSystem = _playerController.GetComponentInChildren<TargettingSystem>();
+
+        if (_playerController != null)
+            _playerController.OnModifyStats += QuantityUpdate;
 
         if (_audioSource == null)
             _audioSource = GetComponent<AudioSource>();
 
         if (_audioSource != null)
             _audioSource.playOnAwake = false;
-        // Si el arma viene de un prefab (arma del personaje) busca sus referencias en el Player
-        if (_playerController == null) _playerController = GetComponentInParent<PlayerController>();
-        if (_targettingSystem == null && _playerController != null) _targettingSystem = _playerController.GetComponentInChildren<TargettingSystem>();
 
         if (quantity > 1)
         {
@@ -43,9 +52,19 @@ public class GunController : WeaponController
 
     protected override void Update()
     {
+        if (IsGameplayBlocked())
+        {
+            if (multipleShootingRoutine != null)
+            {
+                StopCoroutine(multipleShootingRoutine);
+                multipleShootingRoutine = null;
+            }
+            return;
+        }
+
         currentCooldown -= Time.deltaTime;
 
-        if (currentCooldown <= 0 && _targettingSystem.target != null)
+        if (currentCooldown <= 0 && _targettingSystem != null && _targettingSystem.target != null)
         {
             Attack();
             Shoot(currentSpawnInterval, quantity);
@@ -72,17 +91,30 @@ public class GunController : WeaponController
     {
         for (int i = 0; i < amount; i++)
         {
+            if (IsGameplayBlocked())
+            {
+                multipleShootingRoutine = null;
+                yield break;
+            }
+
             SpawnBullet();
 
             yield return new WaitForSeconds(time);
         }
+
+        multipleShootingRoutine = null;
     }
 
     protected void Shoot(float time, int amount)
     {
+        if (IsGameplayBlocked()) return;
+
         if (amount > 1)
         {
-            StartCoroutine(MultipleShooting(time, amount));
+            if (multipleShootingRoutine != null)
+                StopCoroutine(multipleShootingRoutine);
+
+            multipleShootingRoutine = StartCoroutine(MultipleShooting(time, amount));
         }
         else
         {
@@ -92,6 +124,7 @@ public class GunController : WeaponController
 
     private void QuantityUpdate()
     {
+        if (quantity <= 0) return;
         currentSpawnInterval = spawnInterval / quantity;
         Debug.Log("El intervalo de spawn es " + currentSpawnInterval);
         quantityUpdated = false;
@@ -99,6 +132,8 @@ public class GunController : WeaponController
 
     private void SpawnBullet()
     {
+        if (IsGameplayBlocked()) return;
+
         BulletController bullet = BulletFactory.Instance.GetObject(_bulletType);
 
         bullet.transform.SetPositionAndRotation(this.transform.position, Quaternion.identity);
@@ -106,16 +141,12 @@ public class GunController : WeaponController
 
         PlayShootSound();
 
-        if (_targettingSystem.target != null)
+        if (_targettingSystem != null && _targettingSystem.target != null)
         {
             Vector3 dir = transform.rotation * (_targettingSystem.target.position - transform.position);
 
             bullet.SetupDirection(dir);
-
-            if (_targettingSystem.target != null)
-            {
-                bullet.SetupTarget(_targettingSystem.target);
-            }
+            bullet.SetupTarget(_targettingSystem.target);
         }
     }
 
@@ -128,4 +159,9 @@ public class GunController : WeaponController
         _audioSource.PlayOneShot(_shootClip);
     }
 
+    private void OnDestroy()
+    {
+        if (_playerController != null)
+            _playerController.OnModifyStats -= QuantityUpdate;
+    }
 }

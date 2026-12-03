@@ -13,13 +13,22 @@ public class Boss : MonoBehaviour
     [Header("Patrones de Ataque")]
     [SerializeField] private BossAttack[] attacks;
     [Header("Vida")]
-    [SerializeField] private float maxHealth = 1000f; //a
+    [SerializeField] private float maxHealth = 1000f;
 
     private float currentHealth;
     private Transform player;
     private float attackTimer;
 
     public Transform Player => player;
+
+    private bool IsBlocked()
+    {
+        bool adShowing = AdsRewarded.Instance != null && AdsRewarded.Instance.IsAdShowing;
+        bool notPlaying = GameManager.instance != null &&
+                          GameManager.instance.GetCurrentState() != GameManager.GameState.Playing;
+
+        return player == null || adShowing || notPlaying;
+    }
 
     private void Start()
     {
@@ -31,19 +40,18 @@ public class Boss : MonoBehaviour
             player = playerObj.transform;
     }
 
-    private void Update() //persigue al player
+    private void Update()
     {
-        if (player == null)
+        if (IsBlocked())
             return;
 
         MoveToPlayer();
 
         attackTimer += Time.deltaTime;
 
-        if (attackTimer >= attackCooldown) //atq luego de cd
+        if (attackTimer >= attackCooldown)
         {
             attackTimer = 0f;
-
             ExecuteRandomAttack();
         }
     }
@@ -51,7 +59,6 @@ public class Boss : MonoBehaviour
     private void MoveToPlayer()
     {
         Vector3 direction = (player.position - transform.position).normalized;
-
         direction.y = 0f;
 
         transform.position += direction * moveSpeed * Time.deltaTime;
@@ -59,12 +66,11 @@ public class Boss : MonoBehaviour
         if (direction.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(direction);
-
-            transform.rotation = Quaternion.Slerp(transform.rotation,targetRotation,rotationSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
     }
 
-    private void ExecuteRandomAttack() //comprueba si hay atqs y elige uno aleatorio del array
+    private void ExecuteRandomAttack()
     {
         if (attacks == null || attacks.Length == 0)
         {
@@ -72,7 +78,7 @@ public class Boss : MonoBehaviour
             return;
         }
 
-        int randomAttack =Random.Range(0, attacks.Length);
+        int randomAttack = Random.Range(0, attacks.Length);
 
         if (attacks[randomAttack] == null)
         {
@@ -83,17 +89,18 @@ public class Boss : MonoBehaviour
         attacks[randomAttack].Execute(this);
     }
 
-    public void SpawnProjectile(Vector3 targetPosition) //nuevo proyectil y le dice su destino
+    public void SpawnProjectile(Vector3 targetPosition)
     {
-        GameObject projectile =Instantiate(projectilePrefab,Vector3.zero,Quaternion.identity);
+        GameObject projectile = Instantiate(projectilePrefab, Vector3.zero, Quaternion.identity);
 
-        BossProjectile proj =projectile.GetComponent<BossProjectile>();
+        BossProjectile proj = projectile.GetComponent<BossProjectile>();
 
         if (proj != null)
         {
             proj.SetTarget(targetPosition);
         }
     }
+
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;
@@ -109,14 +116,12 @@ public class Boss : MonoBehaviour
     private void Die()
     {
         Debug.Log("Boss derrotado");
-
         Destroy(gameObject);
     }
 
-    private void OnDestroy() //avisa al spawner que el boss murio
+    private void OnDestroy()
     {
-        BossSpawner spawner =
-            FindAnyObjectByType<BossSpawner>();
+        BossSpawner spawner = FindAnyObjectByType<BossSpawner>();
 
         if (spawner != null)
         {

@@ -3,16 +3,30 @@ using Unity.Services.LevelPlay;
 
 public class AdsRewarded : MonoBehaviour
 {
+    public static AdsRewarded Instance { get; private set; }
+
     [SerializeField] private string androidAdUnitId;
     [SerializeField] private string iosAdUnitId;
-    //[SerializeField] private float coinMultiplier = 1.75f;
 
     private LevelPlayRewardedAd rewardedAd;
     private string adUnitId;
     private bool rewardGrantedThisShow;
+    private bool isAdShowing;
+
+    public bool IsAdShowing => isAdShowing;
 
     private void Awake()
     {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
 #if UNITY_IOS
         adUnitId = iosAdUnitId;
 #elif UNITY_ANDROID || UNITY_EDITOR
@@ -51,12 +65,13 @@ public class AdsRewarded : MonoBehaviour
         }
 
         rewardGrantedThisShow = false;
-        
         rewardedAd.ShowAd();
     }
 
     private void RestoreTimeScaleAfterAd()
     {
+        isAdShowing = false;
+
         bool isPlaying = GameManager.instance != null &&
                          GameManager.instance.GetCurrentState() == GameManager.GameState.Playing;
 
@@ -75,9 +90,10 @@ public class AdsRewarded : MonoBehaviour
 
     private void OnAdDisplayed(LevelPlayAdInfo adInfo)
     {
+        isAdShowing = true;
+        Time.timeScale = 1f;
         Debug.Log("Ad Displayed - TimeScale = " + Time.timeScale);
     }
-
 
     private void OnAdDisplayFailed(LevelPlayAdInfo adInfo, LevelPlayAdError error)
     {
@@ -100,15 +116,15 @@ public class AdsRewarded : MonoBehaviour
         }
 
         float multiplier = Random.Range(1.3f, 2.3f);
-
         float currentCoins = collector.LastRunCoins;
-
         float bonusCoins = currentCoins * (multiplier - 1f);
 
         EventManager.RaiseCoinsChanged(
-    SaveManager.LastLoadedGameData.coins + bonusCoins);
+            SaveManager.LastLoadedGameData.coins + bonusCoins);
 
-        Debug.Log($"Reward obtenido. Monedas: {currentCoins} | " +$"Multiplicador: x{multiplier:F2} | " +$"Bonus: {bonusCoins:F0}");
+        Debug.Log($"Reward obtenido. Monedas: {currentCoins} | " +
+                  $"Multiplicador: x{multiplier:F2} | " +
+                  $"Bonus: {bonusCoins:F0}");
     }
 
     private void OnAdClosed(LevelPlayAdInfo adInfo)
@@ -120,6 +136,11 @@ public class AdsRewarded : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+
         if (rewardedAd == null) return;
 
         rewardedAd.OnAdLoaded -= OnAdLoaded;
