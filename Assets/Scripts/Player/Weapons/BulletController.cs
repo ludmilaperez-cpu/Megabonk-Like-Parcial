@@ -4,22 +4,47 @@ using UnityEngine;
 public class BulletController : MonoBehaviour
 {
     [SerializeField] protected LayerMask _colliderLayer;
+    public PoolType bulletType;
     [SerializeField] protected float _maxLifetime;
     [SerializeField] protected Transform _target;
     [SerializeField] protected float _hitRange;
     [SerializeField] protected GameObject impactEffectPrefab; //a
 
-    protected float _speed;
-    protected float _damage;
-    protected Vector3 _direction;
+    [SerializeField] protected float _speed;
+    [SerializeField] protected float _damage;
+    [SerializeField] protected Vector3 _direction;
 
-    protected virtual void Start()
+    protected bool _canMove;
+
+    protected virtual void StartSetup()
     {
         StartCoroutine(Shoot(_direction, _speed, _maxLifetime));
     }
 
+    protected virtual void OnEnable()
+    {
+
+    }
+
+    protected virtual void OnDisable()
+    {
+        StopAllCoroutines();
+        _speed = 0f;
+        _damage = 0f;
+        _direction = Vector3.zero;
+        _target = null;
+        _canMove = false;
+    }
+
     protected virtual void Update()
     {
+        if (_canMove)
+        {
+            StartSetup();
+            _canMove = false;
+        }
+
+
         Collider[] colliderArray = Physics.OverlapSphere(transform.position, _hitRange, _colliderLayer);
 
         var currentTarget = GetClosestEnemy(colliderArray);
@@ -45,7 +70,9 @@ public class BulletController : MonoBehaviour
                 );
             }
 
-            Destroy(gameObject);
+            //Destroy(gameObject);
+
+            BulletFactory.Instance.ReturnObject(this, bulletType);
         }
     }
 
@@ -73,6 +100,8 @@ public class BulletController : MonoBehaviour
     {
         float t = 0;
 
+        Debug.Log("Hola");
+
         while (t < time)
         {
             transform.position += dir.normalized * speed * Time.deltaTime;
@@ -81,7 +110,8 @@ public class BulletController : MonoBehaviour
             yield return null;
         }
 
-        Destroy(gameObject);
+        BulletFactory.Instance.ReturnObject(this, bulletType);
+        //Destroy(gameObject);
         yield return null;
     }
 
@@ -89,6 +119,9 @@ public class BulletController : MonoBehaviour
     {
         _speed = gc.speed;
         _damage = gc.CurrentDamage;
+
+        Debug.Log("Velocidad del spawner: " + gc.speed);
+        Debug.Log("Velocidad de la bala: " + _speed);
     }
 
     public void SetupDirection(Vector3 dir)
@@ -101,6 +134,7 @@ public class BulletController : MonoBehaviour
     public void SetupTarget(Transform target)
     {
         _target = target;
+        _canMove = true;
     }
 
     protected virtual void OnDrawGizmosSelected()

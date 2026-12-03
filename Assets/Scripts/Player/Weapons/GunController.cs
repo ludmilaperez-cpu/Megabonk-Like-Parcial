@@ -80,21 +80,25 @@ public class GunController : WeaponController
 
     private void SpawnBullet()
     {
-        GameObject bullet = Instantiate(prefab, transform.position, Quaternion.identity);
+        //GameObject bullet = Instantiate(prefab, transform.position, Quaternion.identity);
 
-        bullet.GetComponent<BulletController>().SetupStats(this);
+        BulletController bullet = BulletFactory.Instance.GetObject(prefab.GetComponent<BulletController>().bulletType);
+
+        bullet.transform.SetPositionAndRotation(this.transform.position, Quaternion.identity);
+        bullet.SetupStats(this);
+
+        Debug.Log("Velocidad: " + speed);
+        Debug.Log("Daño: " + CurrentDamage);
 
         if (_targettingSystem.target != null)
         {
             Vector3 dir = transform.rotation * (_targettingSystem.target.position - transform.position);
 
-            bullet.GetComponent<BulletController>().SetupDirection(dir);
+            bullet.SetupDirection(dir);
 
             if (_targettingSystem.target != null)
             {
-                Debug.Log(_targettingSystem.target);
-                bullet.GetComponent<BulletController>().SetupTarget(_targettingSystem.target);
-
+                bullet.SetupTarget(_targettingSystem.target);
             }
         }
     }

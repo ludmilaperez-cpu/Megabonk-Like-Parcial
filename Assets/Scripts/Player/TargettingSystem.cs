@@ -53,8 +53,6 @@ public class TargettingSystem : MonoBehaviour
                 {
                     closestDistanceSqr = directionToTargetSqr;
                     bestTarget = potentialTarget;
-
-                    Debug.Log("Encontré a " + bestTarget + " como mejor target");
                 }
             }
         }

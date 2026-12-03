@@ -11,7 +11,7 @@ public class LobbingProjectile : BulletController
     private Vector3 _startPos;
     private bool _drawExplosion;
 
-    protected override void Start()
+    protected override void StartSetup()
     {
         _startPos = transform.position;
 
@@ -30,8 +30,20 @@ public class LobbingProjectile : BulletController
         StartCoroutine(CoroutineMovement(groundDirection.normalized, v0, angle, _maxLifetime));
     }
 
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        _startPos = Vector3.zero;
+    }
+
     protected override void Update()
     {
+        if (_canMove)
+        {
+            StartSetup();
+            _canMove = false;
+        }
+
         Collider[] colliderArray = Physics.OverlapSphere(transform.position, _hitRange, _colliderLayer);
 
         var currentTarget = GetClosestEnemy(colliderArray);
@@ -60,7 +72,7 @@ public class LobbingProjectile : BulletController
                 }
             }
 
-            Destroy(gameObject);
+            BulletFactory.Instance.ReturnObject(this, bulletType);
         }
 
     }
@@ -95,6 +107,7 @@ public class LobbingProjectile : BulletController
             yield return null;
         }
 
+        BulletFactory.Instance.ReturnObject(this, bulletType);
         yield return null;
     }
 

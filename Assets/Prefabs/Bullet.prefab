@@ -241,6 +241,7 @@ MonoBehaviour:
   _colliderLayer:
     serializedVersion: 2
     m_Bits: 192
+  bulletType: 0
   _maxLifetime: 3
   _target: {fileID: 0}
   _hitRange: 0.2
