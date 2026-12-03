@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
 
+[RequireComponent(typeof(AudioSource))]
+
 public class PlayerController : MonoBehaviour
 {
     private Vector2 _input;         
@@ -14,6 +16,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] CharacterController _charController;
     private Vector3 _direction;
     [SerializeField] Transform _camera;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _hurtClip;
+    [SerializeField] private bool _randomizePitch = true;
+    [SerializeField] private Vector2 _pitchRange = new Vector2(0.95f, 1.06f);
 
     [SerializeField] float _rotationSpeed = 500f;
     private Camera _mainCamera;
@@ -81,7 +89,14 @@ public class PlayerController : MonoBehaviour
         CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
         if (CurrentHealth <= 0f) Die();
     }
+    private void PlayHurtSound()
+    {
+        if (_audioSource == null || _hurtClip == null) return;
 
+        _audioSource.pitch = _randomizePitch? Random.Range(_pitchRange.x, _pitchRange.y): 1f;
+
+        _audioSource.PlayOneShot(_hurtClip);
+    }
     private void Die()
     {
         IsDead = true;

@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEditor;
 
+[RequireComponent(typeof(AudioSource))]
 public class CardManager : MonoBehaviour
 {
     [SerializeField] GameObject cardSelectionUI;
@@ -12,6 +12,10 @@ public class CardManager : MonoBehaviour
     [SerializeField] List<CardSO> deck; //cartas disponibles
     [SerializeField] private List<GameObject> particlesObjects = new List<GameObject>();
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip cardSelectClip;
+
     PlayerController player;
     GameObject cardOne, cardTwo, cardThree;
     List<CardSO> alreadySelectedCards = new List<CardSO>();
@@ -21,6 +25,12 @@ public class CardManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
+
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        if (audioSource != null)
+            audioSource.playOnAwake = false;
     }
 
     void Start() //se suscribe al evento de cambio de estado del GameManager
@@ -112,6 +122,8 @@ public class CardManager : MonoBehaviour
     {
         if (!IsSelecting) return;
 
+        PlayCardSelectSound();
+
         Debug.Log("Carta seleccionada: " + selectedCard.cardText);
         if (!alreadySelectedCards.Contains(selectedCard))
         {
@@ -129,6 +141,14 @@ public class CardManager : MonoBehaviour
         }
 
         GameManager.instance.ChangeState(GameManager.GameState.Playing);
+    }
+
+    private void PlayCardSelectSound()
+    {
+        if (audioSource != null && cardSelectClip != null)
+        {
+            audioSource.PlayOneShot(cardSelectClip);
+        }
     }
 
     public bool IsSelecting => cardSelectionUI != null && cardSelectionUI.activeSelf;

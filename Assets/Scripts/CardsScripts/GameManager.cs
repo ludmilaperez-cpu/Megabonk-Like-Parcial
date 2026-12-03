@@ -3,10 +3,15 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
+[RequireComponent(typeof(AudioSource))]
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject winScreen;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip gameOverClip;
 
     public static GameManager instance;
 
@@ -23,6 +28,12 @@ public class GameManager : MonoBehaviour
     {
         instance = this;
 
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        if (audioSource != null)
+            audioSource.playOnAwake = false;
+
         if (gameOverPanel != null)
             gameOverPanel.SetActive(false);
 
@@ -34,6 +45,7 @@ public class GameManager : MonoBehaviour
     {
         return currentLevel;
     }
+
     public GameState GetCurrentState()
     {
         return currentState;
@@ -41,6 +53,8 @@ public class GameManager : MonoBehaviour
 
     public void ChangeState(GameState newState)
     {
+        if (currentState == newState) return;
+
         currentState = newState;
         OnStateChanged?.Invoke(newState);
         HandleStateChanged();
@@ -66,6 +80,7 @@ public class GameManager : MonoBehaviour
 
             case GameState.GameOver:
                 Time.timeScale = 0f;
+                PlayGameOverSound();
                 if (gameOverPanel != null)
                     gameOverPanel.SetActive(true);
                 break;
@@ -75,6 +90,14 @@ public class GameManager : MonoBehaviour
                 if (winScreen != null)
                     winScreen.SetActive(true);
                 break;
+        }
+    }
+
+    private void PlayGameOverSound()
+    {
+        if (audioSource != null && gameOverClip != null)
+        {
+            audioSource.PlayOneShot(gameOverClip);
         }
     }
 

@@ -18,4 +18,4 @@ MonoBehaviour:
   attackCooldown: 1
   separationRadius: 1.5
   separationStrength: 3
-  personalSpace: 0.8
+  personalSpace: 0.3
