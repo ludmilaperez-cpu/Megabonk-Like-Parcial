@@ -49,6 +49,8 @@ public class WaveSpawner : MonoBehaviour
 
         if (waves[currentWaveIndex].enemiesLeft <= 0) //comprueba si los enemigos fueron eliminados
         {
+            Debug.Log("Pasaste de wave");
+
             currentWaveIndex++;
 
             if (currentWaveIndex < waves.Length)
@@ -66,15 +68,13 @@ public class WaveSpawner : MonoBehaviour
         {
             Vector3 spawnPos = GetSpawnPositionOutsideView();
 
-            GameObject enemyObj =
-    Instantiate(wave.enemyPrefab, spawnPos, Quaternion.identity);
+            Enemy enemyObj = EnemyFactory.Instance.GetObject(wave.enemyPrefab.GetComponent<Enemy>().enemyType); //instancia la orbe en donde murio el enemigo
+            enemyObj.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
 
-            Enemy enemy = enemyObj.GetComponent<Enemy>();
-
-            if (enemy != null)
+            if (enemyObj != null)
             {
                 int level = currentWaveIndex / 2;
-                enemy.SetLevel(level);
+                enemyObj.SetLevel(level);
             }
             yield return new WaitForSeconds(wave.timeToNextEnemy);
         }

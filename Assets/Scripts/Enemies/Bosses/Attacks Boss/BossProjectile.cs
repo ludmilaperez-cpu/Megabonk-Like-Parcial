@@ -4,7 +4,7 @@ using System.Collections;
 public class BossProjectile : MonoBehaviour
 {
     [Header("Impacto")]
-    [SerializeField] private float fallTime = 0.05f;
+    //[SerializeField] private float fallTime = 0.05f;
     [SerializeField] private float explosionRadius = 3f;
     [SerializeField] private int damage = 25;
     [Header("Referencias")]

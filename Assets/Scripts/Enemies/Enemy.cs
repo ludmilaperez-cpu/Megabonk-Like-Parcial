@@ -31,6 +31,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] float _health;
     private float _currentHealth;
 
+    public EnemyType enemyType;
+
     [Header("Flyweight - Shared Enemy Data")] //flyweight, los datos compartidos por los enemigos se almacenan en un ScriptableObject para evitar duplicar info                                       
     [SerializeField] private EnemyData enemyData;
     [Header("Look Up Table")]
@@ -72,12 +74,13 @@ public class Enemy : MonoBehaviour
     private ChaseStrategy chaseStrategy;
     private AttackStrategy attackStrategy;
 
-    void Start()
+    void StartSetup()
     {
         _currentHealth = _health;
 
+
         // Busca el PlayerController directamente: la camara tambien tiene el tag Player
-        playerController = FindFirstObjectByType<PlayerController>();
+        if (playerController == null) playerController = FindFirstObjectByType<PlayerController>();
         if (playerController != null) player = playerController.transform;
 
         chaseStrategy = new ChaseStrategy(); //inicia estrategias enemigos
@@ -87,6 +90,11 @@ public class Enemy : MonoBehaviour
 
 
         currentStrategy = chaseStrategy;
+    }
+
+    private void OnEnable()
+    {
+        StartSetup();
     }
 
     void Update()
@@ -185,13 +193,20 @@ public class Enemy : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position,enemyData.personalSpace);
     }
 
-    private void OnDestroy()
+    private void DisableSetup()
     {
-        WaveSpawner waveSpawner = FindFirstObjectByType<WaveSpawner>();
+        WaveSpawner waveSpawner = FindAnyObjectByType<WaveSpawner>();
 
         if (waveSpawner != null && waveSpawner.currentWaveIndex < waveSpawner.waves.Length)
         {
             waveSpawner.waves[waveSpawner.currentWaveIndex].enemiesLeft--;
+
+            _currentHealth = 0;
+            player = null;
+            chaseStrategy = null;
+            attackStrategy = null;
+            damage = 0;
+            currentStrategy = null;
         }
     }
 
@@ -220,10 +235,11 @@ public class Enemy : MonoBehaviour
 
         DropCoin();
 
-        ItemDropper.TryDrop(transform.position); 
+        ItemDropper.TryDrop(transform.position);
 
-        // CAMBIAR
-        Destroy(gameObject);
+        DisableSetup();
+
+        EnemyFactory.Instance.ReturnObject(this, enemyType);
     }
 
     private void DropExperience()
@@ -235,11 +251,9 @@ public class Enemy : MonoBehaviour
         if (experienceOrbPrefab == null)
             return;
 
-        Object orb = ObjectFactory.Instance.GetObject(experienceOrbPrefab.GetComponent<Object>().objectType);
+        Object orb = ObjectFactory.Instance.GetObject(experienceOrbPrefab.GetComponent<Object>().objectType); //instancia la orbe en donde murio el enemigo
         orb.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
-
-        /*GameObject orb = Instantiate(experienceOrbPrefab,transform.position,Quaternion.identity);*/ //instancia la orbe en donde murio el enemigo
-
+ 
         ExperienceOrb experienceOrb = orb.GetComponent<ExperienceOrb>(); //obtiene el componente ExperienceOrb para asignarle cuanta experiencia dara
 
         if (experienceOrb != null)

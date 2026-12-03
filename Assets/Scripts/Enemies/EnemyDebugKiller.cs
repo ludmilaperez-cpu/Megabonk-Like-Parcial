@@ -7,7 +7,7 @@ public class EnemyDebugKiller : MonoBehaviour
     {
         if (Keyboard.current != null && Keyboard.current.zKey.wasPressedThisFrame)
         {
-            Enemy enemy = FindObjectOfType<Enemy>();
+            Enemy enemy = FindAnyObjectByType<Enemy>();
 
             if (enemy != null)
             {

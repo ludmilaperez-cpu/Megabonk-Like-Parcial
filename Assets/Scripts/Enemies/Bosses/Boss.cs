@@ -116,7 +116,7 @@ public class Boss : MonoBehaviour
     private void OnDestroy() //avisa al spawner que el boss murio
     {
         BossSpawner spawner =
-            FindObjectOfType<BossSpawner>();
+            FindAnyObjectByType<BossSpawner>();
 
         if (spawner != null)
         {

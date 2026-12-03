@@ -79,13 +79,15 @@ public class UIParticleSystem : MaskableGraphic
 #endif
 
             // automatically set scaling
-            _particleSystem.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            var main = _particleSystem.main;
+            main.scalingMode = ParticleSystemScalingMode.Hierarchy;
 
             _particles = null;
         }
         if (_particles == null)
         {
-            _particles = new ParticleSystem.Particle[_particleSystem.maxParticles];
+            var main = _particleSystem.main;
+            _particles = new ParticleSystem.Particle[main.maxParticles];
         }
 
         // prepare uvs
@@ -149,14 +151,15 @@ public class UIParticleSystem : MaskableGraphic
             ParticleSystem.Particle particle = _particles[i];
 
             // get particle properties
-            Vector2 position = (_particleSystem.simulationSpace == ParticleSystemSimulationSpace.Local ? particle.position : _transform.InverseTransformPoint(particle.position));
+            var main = _particleSystem.main;
+            Vector2 position = (main.simulationSpace == ParticleSystemSimulationSpace.Local ? particle.position : _transform.InverseTransformPoint(particle.position));
             float rotation = -particle.rotation * Mathf.Deg2Rad;
             float rotation90 = rotation + Mathf.PI / 2;
             Color32 color = particle.GetCurrentColor(_particleSystem);
             float size = particle.GetCurrentSize(_particleSystem) * 0.5f;
 
             // apply scale
-            if (_particleSystem.scalingMode == ParticleSystemScalingMode.Shape)
+            if (main.scalingMode == ParticleSystemScalingMode.Shape)
             {
                 position /= canvas.scaleFactor;
             }

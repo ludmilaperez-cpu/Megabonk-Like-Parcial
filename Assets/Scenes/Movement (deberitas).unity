@@ -5494,6 +5494,7 @@ Transform:
   m_Children:
   - {fileID: 677996239}
   - {fileID: 323712385}
+  - {fileID: 2093912457}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1441707613
@@ -5734,7 +5735,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunController
   prefab: {fileID: 1909696349694208145, guid: 028f06991504c334ea07ce958d07c084, type: 3}
-  damage: 10
+  damage: 50
   speed: 6
   cooldown: 0.5
   scale: 0
@@ -5746,6 +5747,10 @@ MonoBehaviour:
   _targettingSystem: {fileID: 1962964630}
   _playerController: {fileID: 990893869}
   _bulletType: 0
+  _audioSource: {fileID: 0}
+  _shootClip: {fileID: 0}
+  _randomizePitch: 1
+  _pitchRange: {x: 0.94, y: 1.08}
 --- !u!4 &1511801440
 Transform:
   m_ObjectHideFlags: 0
@@ -7812,6 +7817,54 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2093912456
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2093912457}
+  - component: {fileID: 2093912458}
+  m_Layer: 0
+  m_Name: Enemy Factory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2093912457
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093912456}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1365381453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2093912458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093912456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeab2156fa2a811459d9c513c05260d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyFactory
+  _enemyPrefabs:
+  - {fileID: 2569905708751978290, guid: 8f42189e8d2713e49a5b4b10b1a5912b, type: 3}
+  - {fileID: -4975565648107225986, guid: c516c52b3cf3a4d4bb595df2487dfb73, type: 3}
+  _enemyCount: 10
 --- !u!1 &2114258223
 GameObject:
   m_ObjectHideFlags: 0

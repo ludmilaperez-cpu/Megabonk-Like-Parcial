@@ -91,7 +91,7 @@ public class AdsRewarded : MonoBehaviour
         if (rewardGrantedThisShow) return;
         rewardGrantedThisShow = true;
 
-        PlayerCollector collector = FindObjectOfType<PlayerCollector>();
+        PlayerCollector collector = FindAnyObjectByType<PlayerCollector>();
 
         if (collector == null)
         {
