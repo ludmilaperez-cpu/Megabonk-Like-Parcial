@@ -47,11 +47,11 @@ public class Enemy : MonoBehaviour
 
     private int[] damageTable = //Look Up Table, almacena el daño segun el nivel del enemigo.
     {
-        10,
-        15,
         20,
-        30,
-        50
+        40,
+        80,
+        100,
+        120
     };
     private int[] healthTable =
 {

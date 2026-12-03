@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip gameOverClip;
+    [SerializeField] private AudioClip victoryClip;
 
     public static GameManager instance;
 
@@ -80,24 +81,25 @@ public class GameManager : MonoBehaviour
 
             case GameState.GameOver:
                 Time.timeScale = 0f;
-                PlayGameOverSound();
+                PlaySound(gameOverClip);
                 if (gameOverPanel != null)
                     gameOverPanel.SetActive(true);
                 break;
 
             case GameState.Victory:
                 Time.timeScale = 0f;
+                PlaySound(victoryClip);
                 if (winScreen != null)
                     winScreen.SetActive(true);
                 break;
         }
     }
 
-    private void PlayGameOverSound()
+    private void PlaySound(AudioClip clip)
     {
-        if (audioSource != null && gameOverClip != null)
+        if (audioSource != null && clip != null)
         {
-            audioSource.PlayOneShot(gameOverClip);
+            audioSource.PlayOneShot(clip);
         }
     }
 

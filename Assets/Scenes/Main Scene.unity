@@ -86561,38 +86561,38 @@ MonoBehaviour:
   spawnRadius: 20
   waves:
   - enemyPrefab: {fileID: 7800523128245727873, guid: 8f42189e8d2713e49a5b4b10b1a5912b, type: 3}
-    enemyCount: 10
+    enemyCount: 20
+    timeToNextEnemy: 0.6
+    timeToNextWave: 5
+    enemiesLeft: 0
+  - enemyPrefab: {fileID: 7800523128245727873, guid: 8f42189e8d2713e49a5b4b10b1a5912b, type: 3}
+    enemyCount: 30
+    timeToNextEnemy: 0.7
+    timeToNextWave: 6
+    enemiesLeft: 0
+  - enemyPrefab: {fileID: 3520984046657114113, guid: c516c52b3cf3a4d4bb595df2487dfb73, type: 3}
+    enemyCount: 15
     timeToNextEnemy: 1
     timeToNextWave: 5
     enemiesLeft: 0
   - enemyPrefab: {fileID: 7800523128245727873, guid: 8f42189e8d2713e49a5b4b10b1a5912b, type: 3}
-    enemyCount: 14
-    timeToNextEnemy: 2
-    timeToNextWave: 5
-    enemiesLeft: 0
-  - enemyPrefab: {fileID: 3520984046657114113, guid: c516c52b3cf3a4d4bb595df2487dfb73, type: 3}
-    enemyCount: 8
-    timeToNextEnemy: 3
-    timeToNextWave: 5
-    enemiesLeft: 0
-  - enemyPrefab: {fileID: 7800523128245727873, guid: 8f42189e8d2713e49a5b4b10b1a5912b, type: 3}
     enemyCount: 20
-    timeToNextEnemy: 3
+    timeToNextEnemy: 1
     timeToNextWave: 5
     enemiesLeft: 0
   - enemyPrefab: {fileID: 3520984046657114113, guid: c516c52b3cf3a4d4bb595df2487dfb73, type: 3}
-    enemyCount: 15
+    enemyCount: 25
     timeToNextEnemy: 1
     timeToNextWave: 3
     enemiesLeft: 0
   - enemyPrefab: {fileID: 3520984046657114113, guid: c516c52b3cf3a4d4bb595df2487dfb73, type: 3}
     enemyCount: 25
-    timeToNextEnemy: 2
+    timeToNextEnemy: 1
     timeToNextWave: 3
     enemiesLeft: 0
   - enemyPrefab: {fileID: 7800523128245727873, guid: 8f42189e8d2713e49a5b4b10b1a5912b, type: 3}
     enemyCount: 15
-    timeToNextEnemy: 2
+    timeToNextEnemy: 1
     timeToNextWave: 3
     enemiesLeft: 0
   currentWaveIndex: 1
@@ -119611,7 +119611,7 @@ GameObject:
   - component: {fileID: 990893869}
   - component: {fileID: 990893870}
   - component: {fileID: 990893871}
-  - component: {fileID: 990893899}
+  - component: {fileID: 990893872}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -119816,6 +119816,24 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &990893872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990893862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4a1e2f3b5d64789a0b1c2d3e4f50613, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSkinLoader
+  defaultModel: {fileID: 1755778777}
+  defaultCharacter: {fileID: 11400000, guid: c4a1e2f3b5d64789a0b1c2d3e4f50621, type: 2}
+  modelOffset: {x: 0, y: 0, z: 0}
+  modelRotation: {x: 0, y: 0, z: 0}
+  modelScale: 1
+  defaultWeapon: {fileID: 1696501584}
 --- !u!1001 &991288483
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -178943,6 +178961,7 @@ MonoBehaviour:
   winScreen: {fileID: 587149911}
   audioSource: {fileID: 1477168873}
   gameOverClip: {fileID: 8300000, guid: 115f1ca3b4d2c6e429262bc5338274fd, type: 3}
+  victoryClip: {fileID: 8300000, guid: f42743c565cb87d43b9626e7bf073e88, type: 3}
 --- !u!4 &1477168872
 Transform:
   m_ObjectHideFlags: 0
@@ -207890,6 +207909,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1696501585}
   - component: {fileID: 1696501586}
+  - component: {fileID: 1696501587}
   m_Layer: 0
   m_Name: Weapon
   m_TagString: Untagged
@@ -207925,7 +207945,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunController
   prefab: {fileID: 7513496608621245606, guid: 62bfbc123f445f94481a904483436588, type: 3}
-  damage: 10
+  damage: 25
   speed: 6
   cooldown: 0.5
   scale: 0
@@ -207936,7 +207956,108 @@ MonoBehaviour:
   quantityUpdated: 1
   _targettingSystem: {fileID: 532124919}
   _playerController: {fileID: 990893867}
-  _bulletType: 0
+  _bulletType: 1
+  _audioSource: {fileID: 0}
+  _shootClip: {fileID: 0}
+  _randomizePitch: 1
+  _pitchRange: {x: 0.94, y: 1.08}
+--- !u!82 &1696501587
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696501584}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -1315700200912053942, guid: ff55c2d91f377e945b05f2862ff4ab0e, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &1696625354
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -262528,24 +262649,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LanguageDropdown
   _dropdown: {fileID: 4900000011}
   _localization: {fileID: 1667472123}
---- !u!114 &990893899
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 990893862}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c4a1e2f3b5d64789a0b1c2d3e4f50613, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerSkinLoader
-  defaultModel: {fileID: 1755778777}
-  defaultCharacter: {fileID: 11400000, guid: c4a1e2f3b5d64789a0b1c2d3e4f50621, type: 2}
-  modelOffset: {x: 0, y: 0, z: 0}
-  modelRotation: {x: 0, y: 0, z: 0}
-  modelScale: 1
-  defaultWeapon: {fileID: 1696501584}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

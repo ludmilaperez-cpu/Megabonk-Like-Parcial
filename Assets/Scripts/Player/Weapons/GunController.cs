@@ -1,8 +1,7 @@
 using System.Collections;
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
+[RequireComponent(typeof(AudioSource))]
 public class GunController : WeaponController
 {
     public bool quantityUpdated;
@@ -11,10 +10,21 @@ public class GunController : WeaponController
 
     [SerializeField] BulletType _bulletType;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _shootClip;
+    [SerializeField] private bool _randomizePitch = true;
+    [SerializeField] private Vector2 _pitchRange = new Vector2(0.94f, 1.08f);
+
     protected override void Start()
     {
         base.Start();
 
+        if (_audioSource == null)
+            _audioSource = GetComponent<AudioSource>();
+
+        if (_audioSource != null)
+            _audioSource.playOnAwake = false;
         // Si el arma viene de un prefab (arma del personaje) busca sus referencias en el Player
         if (_playerController == null) _playerController = GetComponentInParent<PlayerController>();
         if (_targettingSystem == null && _playerController != null) _targettingSystem = _playerController.GetComponentInChildren<TargettingSystem>();
@@ -91,6 +101,8 @@ public class GunController : WeaponController
         bullet.transform.SetPositionAndRotation(this.transform.position, Quaternion.identity);
         bullet.SetupStats(this);
 
+        PlayShootSound();
+
         if (_targettingSystem.target != null)
         {
             Vector3 dir = transform.rotation * (_targettingSystem.target.position - transform.position);
@@ -103,4 +115,14 @@ public class GunController : WeaponController
             }
         }
     }
+
+    private void PlayShootSound()
+    {
+        if (_audioSource == null || _shootClip == null) return;
+
+        _audioSource.pitch = _randomizePitch ? Random.Range(_pitchRange.x, _pitchRange.y) : 1f;
+
+        _audioSource.PlayOneShot(_shootClip);
+    }
+
 }
