@@ -7,7 +7,10 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    private Vector2 _input;
+    private Vector2 _input;         
+    private Vector2 _keyboardInput;  
+    [Tooltip("Joystick virtual en pantalla. Si se deja vacio se busca solo en la escena")]
+    [SerializeField] Terresquall.VirtualJoystick _joystick;
     [SerializeField] CharacterController _charController;
     private Vector3 _direction;
     [SerializeField] Transform _camera;
@@ -98,6 +101,7 @@ public class PlayerController : MonoBehaviour
     {
         _charController = GetComponent<CharacterController>();
         _mainCamera = Camera.main;
+        if (_joystick == null) _joystick = FindFirstObjectByType<Terresquall.VirtualJoystick>(FindObjectsInactive.Include);
         ResetStats();
         UpgradeManager.ApplyTo(this); 
         CurrentHealth = MaxHealth;
@@ -114,8 +118,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        
-
+        ReadInput();
         ApplyRotation();
         ApplyGravity();
         ApplyMovement();
@@ -135,6 +138,20 @@ public class PlayerController : MonoBehaviour
         _direction.y = _velocity;
     }
 
+    // Si el joystick se esta usando manda el joystick; si no, el teclado
+    private void ReadInput()
+    {
+        Vector2 joystickInput = (_joystick != null && _joystick.isActiveAndEnabled) ? _joystick.GetAxis() : Vector2.zero;
+        _input = joystickInput.sqrMagnitude > 0f ? Vector2.ClampMagnitude(joystickInput, 1f) : _keyboardInput;
+
+        // Sin input el player se queda quieto (solo conserva la gravedad en Y)
+        if (_input.sqrMagnitude == 0f)
+        {
+            _direction.x = 0f;
+            _direction.z = 0f;
+        }
+    }
+
     private void ApplyRotation()
     {
         if (_input.sqrMagnitude == 0) return;
@@ -152,15 +169,18 @@ public class PlayerController : MonoBehaviour
 
     public void Move(InputAction.CallbackContext context)
     {
-        _input = context.ReadValue<Vector2>();
-
-        _direction = new Vector3(_input.x, 0f, _input.y);
+        _keyboardInput = context.ReadValue<Vector2>();
     }
 
     public void Jump(InputAction.CallbackContext context)
     {
         if (!context.started) return;
+        TryJump();
+    }
 
+    // Salto en si: lo usan el teclado (Jump) y el boton de salto en pantalla (MobileJumpButton)
+    public void TryJump()
+    {
         if (!IsGrounded() && _jumpCount >= _maxJumpCount) return;
         if (_jumpCount == 0) StartCoroutine(WaitForLanding());
 
