@@ -387,8 +387,10 @@ namespace Terresquall {
 #endif
 
             // If we are not on mobile, and this is mobile only, disable.
-            if (!Application.isMobilePlatform && onlyOnMobile) {
-                gameObject.SetActive(false);
+            // MobileDetector tambien cuenta Unity Remote como mobile, y si se conecta despues de darle Play
+            // vuelve a prender la palanca (cambio del proyecto, el plugin original usaba Application.isMobilePlatform).
+            if (!global::MobileDetector.IsMobile && onlyOnMobile) {
+                global::MobileDetector.HideUntilMobile(gameObject);
                 Debug.Log($"Your Virtual Joystick \"{name}\" is disabled because Only On Mobile is checked, and you are not on a mobile platform or mobile emualation.", gameObject);
                 return;
             }
