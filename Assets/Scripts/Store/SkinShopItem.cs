@@ -2,12 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Una tarjeta de personaje en la store. Estados:
-/// - No comprado: se ven Buy y Prize.
-/// - Comprado sin seleccionar: aparece "Seleccionar" arriba de Buy y Prize.
-/// - Seleccionado: aparece "Seleccionado" arriba de todo.
-/// </summary>
 public class SkinShopItem : MonoBehaviour
 {
     [SerializeField] CharacterSO skin;
@@ -85,7 +79,7 @@ public class SkinShopItem : MonoBehaviour
         if (priceText != null) priceText.text = Mathf.RoundToInt(skin.price).ToString();
         if (buyButton != null)
         {
-            buyButton.gameObject.SetActive(!owned); // ya comprado: Buy y Prize desaparecen
+            buyButton.gameObject.SetActive(!owned); 
             buyButton.interactable = CharacterShop.CanAfford(skin);
         }
         if (pricePanel != null) pricePanel.SetActive(!owned);

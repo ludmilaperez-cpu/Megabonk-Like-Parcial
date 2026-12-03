@@ -187000,6 +187000,7 @@ GameObject:
   - component: {fileID: 1537631319}
   - component: {fileID: 1537631318}
   - component: {fileID: 1537631325}
+  - component: {fileID: 1537631399}
   m_Layer: 0
   m_Name: Third Person Camera
   m_TagString: Player
@@ -262698,6 +262699,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LanguageDropdown
   _dropdown: {fileID: 4900000011}
   _localization: {fileID: 1667472123}
+--- !u!114 &1537631399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537631317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4a1e2f3b5d64789a0b1c2d3e4f50615, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TouchCameraLook
+  orbitalFollow: {fileID: 1537631321}
+  mouseLookController: {fileID: 1537631318}
+  cameraController: {fileID: 675203357}
+  horizontalSensitivity: 180
+  verticalSensitivity: 90
+  invertVertical: 0
+  onlyOnMobile: 1
+  onlyRightHalf: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
