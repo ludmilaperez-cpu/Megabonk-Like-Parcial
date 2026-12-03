@@ -20,6 +20,8 @@ public class GunController : WeaponController
     {
         base.Start();
 
+        _playerController.OnModifyStats += QuantityUpdate;
+
         if (_audioSource == null)
             _audioSource = GetComponent<AudioSource>();
 
@@ -31,7 +33,7 @@ public class GunController : WeaponController
 
         if (quantity > 1)
         {
-            quantityUpdated = true;
+            QuantityUpdate();
             Debug.Log("El player empezó con " + quantity + " de cantidad");
         }
     }
@@ -39,15 +41,6 @@ public class GunController : WeaponController
     protected override void Update()
     {
         currentCooldown -= Time.deltaTime;
-
-        /* Se necesita actualizar la condición que chequea este if para que esté vinculada con cuando el player actualiza sus stats,
-        ahora mismo está con un placeholder para hacer una prueba de concepto */
-        if (quantityUpdated)
-        {
-            currentSpawnInterval = spawnInterval / quantity;
-            Debug.Log("El intervalo de spawn es " + currentSpawnInterval);
-            quantityUpdated = false;
-        }
 
         if (currentCooldown <= 0 && _targettingSystem.target != null)
         {
@@ -92,6 +85,13 @@ public class GunController : WeaponController
         {
             SpawnBullet();
         }
+    }
+
+    private void QuantityUpdate()
+    {
+        currentSpawnInterval = spawnInterval / quantity;
+        Debug.Log("El intervalo de spawn es " + currentSpawnInterval);
+        quantityUpdated = false;
     }
 
     private void SpawnBullet()
