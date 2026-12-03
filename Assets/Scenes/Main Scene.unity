@@ -9897,7 +9897,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.0009765625, y: 0.00048828125}
+  m_AnchoredPosition: {x: 0.00390625, y: 0.00048828125}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &96934023
@@ -36998,7 +36998,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AdsRewarded
   androidAdUnitId: dgah91u6k8gw2ebp
   iosAdUnitId: 
-  coinMultiplier: 1.75
 --- !u!114 &345287118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72700,15 +72699,40 @@ MonoBehaviour:
   waves:
   - enemyPrefab: {fileID: 7800523128245727873, guid: 8f42189e8d2713e49a5b4b10b1a5912b, type: 3}
     enemyCount: 10
+    timeToNextEnemy: 1
+    timeToNextWave: 5
+    enemiesLeft: 0
+  - enemyPrefab: {fileID: 7800523128245727873, guid: 8f42189e8d2713e49a5b4b10b1a5912b, type: 3}
+    enemyCount: 14
     timeToNextEnemy: 2
     timeToNextWave: 5
     enemiesLeft: 0
   - enemyPrefab: {fileID: 3520984046657114113, guid: c516c52b3cf3a4d4bb595df2487dfb73, type: 3}
-    enemyCount: 5
-    timeToNextEnemy: 4
-    timeToNextWave: 6
+    enemyCount: 8
+    timeToNextEnemy: 3
+    timeToNextWave: 5
     enemiesLeft: 0
-  currentWaveIndex: 0
+  - enemyPrefab: {fileID: 7800523128245727873, guid: 8f42189e8d2713e49a5b4b10b1a5912b, type: 3}
+    enemyCount: 20
+    timeToNextEnemy: 3
+    timeToNextWave: 5
+    enemiesLeft: 0
+  - enemyPrefab: {fileID: 3520984046657114113, guid: c516c52b3cf3a4d4bb595df2487dfb73, type: 3}
+    enemyCount: 15
+    timeToNextEnemy: 1
+    timeToNextWave: 3
+    enemiesLeft: 0
+  - enemyPrefab: {fileID: 3520984046657114113, guid: c516c52b3cf3a4d4bb595df2487dfb73, type: 3}
+    enemyCount: 25
+    timeToNextEnemy: 2
+    timeToNextWave: 3
+    enemiesLeft: 0
+  - enemyPrefab: {fileID: 7800523128245727873, guid: 8f42189e8d2713e49a5b4b10b1a5912b, type: 3}
+    enemyCount: 15
+    timeToNextEnemy: 2
+    timeToNextWave: 3
+    enemiesLeft: 0
+  currentWaveIndex: 1
 --- !u!4 &693411202
 Transform:
   m_ObjectHideFlags: 0
@@ -99791,7 +99815,7 @@ MonoBehaviour:
   _attackSpeed: 1
   _gravityMultiplier: 1
   _jumpPower: 3
-  _maxJumpCount: 4
+  _maxJumpCount: 2
 --- !u!143 &990893868
 CharacterController:
   m_ObjectHideFlags: 0
@@ -99830,7 +99854,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLevel
   level: 1
-  experience: 50
+  experience: 200
 --- !u!114 &990893870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177041,7 +177065,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d20edffd37a92b542b3cf527491abfa5, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3830644714817237922, guid: d20edffd37a92b542b3cf527491abfa5, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -200197,7 +200221,7 @@ MonoBehaviour:
   - {fileID: 8852661898628394466, guid: 9f2ff603e4d5f014b865a628a044f941, type: 3}
   player: {fileID: 990893866}
   spawnRadius: 20
-  bossInterval: 5
+  bossInterval: 80
 --- !u!4 &1961804566
 Transform:
   m_ObjectHideFlags: 0

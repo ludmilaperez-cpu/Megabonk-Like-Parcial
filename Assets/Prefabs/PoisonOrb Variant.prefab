@@ -186,6 +186,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossProjectile
   fallTime: 1.5
-  explosionRadius: 3
-  damage: 25
+  explosionRadius: 1
+  damage: 40
   warningPrefab: {fileID: 5299080191491536269, guid: cb8575e51f219e242a91806327c4dec9, type: 3}
+  contactDamage: 0
+  contactCooldown: 1

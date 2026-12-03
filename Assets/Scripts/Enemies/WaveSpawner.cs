@@ -66,8 +66,16 @@ public class WaveSpawner : MonoBehaviour
         {
             Vector3 spawnPos = GetSpawnPositionOutsideView();
 
-            Instantiate(wave.enemyPrefab,spawnPos,Quaternion.identity);
+            GameObject enemyObj =
+    Instantiate(wave.enemyPrefab, spawnPos, Quaternion.identity);
 
+            Enemy enemy = enemyObj.GetComponent<Enemy>();
+
+            if (enemy != null)
+            {
+                int level = currentWaveIndex / 2;
+                enemy.SetLevel(level);
+            }
             yield return new WaitForSeconds(wave.timeToNextEnemy);
         }
     }

@@ -142,7 +142,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.7, y: 1.12, z: 0.37}
-  m_LocalScale: {x: 0.37539, y: 0.37539, z: 0.37539}
+  m_LocalScale: {x: 0.053541873, y: 0.053541873, z: 0.053541873}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3744424195572726094}
@@ -155,7 +155,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7513496608621245606}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 4855250017748832557, guid: 9717240fb0fc65b4b9d4d9e638080fab, type: 3}
 --- !u!23 &5682564887724226793
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -181,7 +181,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0ac0be185d6cacc498f9d91de5c46b60, type: 2}
+  - {fileID: 2100000, guid: 9494b570853c4c847938d67c50464511, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -244,5 +244,6 @@ MonoBehaviour:
   _maxLifetime: 3
   _target: {fileID: 0}
   _hitRange: 0.3
+  impactEffectPrefab: {fileID: 2590349844127953667, guid: 11220f5bdde56ad43a43ffba7fa82eec, type: 3}
   _angle: 45
   _explosionRange: 6

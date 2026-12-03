@@ -7,6 +7,7 @@ public class BulletController : MonoBehaviour
     [SerializeField] protected float _maxLifetime;
     [SerializeField] protected Transform _target;
     [SerializeField] protected float _hitRange;
+    [SerializeField] protected GameObject impactEffectPrefab; //a
 
     protected float _speed;
     protected float _damage;
@@ -25,10 +26,25 @@ public class BulletController : MonoBehaviour
 
         if (currentTarget != null)
         {
-            if (currentTarget.TryGetComponent<Enemy>(out Enemy enemy))
+            if (currentTarget.TryGetComponent<Enemy>(out Enemy enemy)) //a
             {
                 enemy.TakeDamage(_damage);
             }
+
+            if (currentTarget.TryGetComponent<Boss>(out Boss boss))
+            {
+                boss.TakeDamage(_damage);
+            }
+
+            if (impactEffectPrefab != null)
+            {
+                Instantiate(
+                    impactEffectPrefab,
+                    transform.position,
+                    Quaternion.identity
+                );
+            }
+
             Destroy(gameObject);
         }
     }

@@ -9,6 +9,10 @@ public class BossProjectile : MonoBehaviour
     [SerializeField] private int damage = 25;
     [Header("Referencias")]
     [SerializeField] private GameObject warningPrefab;
+    [SerializeField] private float contactDamage = 20f;
+    [SerializeField] private float contactCooldown = 1f;
+
+    private float contactTimer;
 
     private Renderer[] renderers;
     private Vector3 targetPosition;
@@ -65,15 +69,29 @@ public class BossProjectile : MonoBehaviour
 
         foreach (Collider hit in hits)
         {
-            if (hit.CompareTag("Player"))
+            if (hit.TryGetComponent<PlayerController>(out PlayerController player))
             {
                 Debug.Log("Boss hit player");
 
-                // hit.GetComponent<PlayerHealth>()?.TakeDamage(damage);
+                player.TakeDamage(damage);
             }
         }
 
         Destroy(gameObject);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (!other.TryGetComponent<PlayerController>(out PlayerController player))
+            return;
+
+        contactTimer += Time.deltaTime;
+
+        if (contactTimer >= contactCooldown)
+        {
+            contactTimer = 0f;
+            player.TakeDamage(contactDamage);
+        }
     }
 
     private void OnDrawGizmosSelected()

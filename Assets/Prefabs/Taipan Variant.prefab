@@ -152,6 +152,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4807929556901506227, guid: 5b5c678f31981e34f9122b87217da1ac, type: 3}
       insertIndex: -1
       addedObject: {fileID: -4871260424393979307}
+    - targetCorrespondingSourceObject: {fileID: 4807929556901506227, guid: 5b5c678f31981e34f9122b87217da1ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3783941986141420161}
   m_SourcePrefab: {fileID: 100100000, guid: 5b5c678f31981e34f9122b87217da1ac, type: 3}
 --- !u!1 &8852661898628394466 stripped
 GameObject:
@@ -178,6 +181,7 @@ MonoBehaviour:
   - {fileID: 8617111742902517295}
   - {fileID: 7490921739726825225}
   - {fileID: -4871260424393979307}
+  maxHealth: 500
 --- !u!114 &8617111742902517295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,3 +225,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FocusAttack
   projectileCount: 6
   spacing: 2
+--- !u!136 &3783941986141420161
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8852661898628394466}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}

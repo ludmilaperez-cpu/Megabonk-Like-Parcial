@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: HealthIncrease
   m_EditorClassIdentifier: Assembly-CSharp::CardSO
   cardImage: {fileID: 21300000, guid: 6a987c4e8035ad84497128cb96eb5d7c, type: 3}
-  cardText: +100 health
-  cardName: HealthBoost
+  cardText: +20 health
   effectType: 1
-  effectValue: 100
+  effectValue: 20
+  isPercentage: 0
   isUnique: 0
   unlockLevel: 0

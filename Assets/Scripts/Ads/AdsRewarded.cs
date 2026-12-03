@@ -5,7 +5,7 @@ public class AdsRewarded : MonoBehaviour
 {
     [SerializeField] private string androidAdUnitId;
     [SerializeField] private string iosAdUnitId;
-    [SerializeField] private float coinMultiplier = 1.75f;
+    //[SerializeField] private float coinMultiplier = 1.75f;
 
     private LevelPlayRewardedAd rewardedAd;
     private string adUnitId;

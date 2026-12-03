@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: ExtraHealth
   m_EditorClassIdentifier: Assembly-CSharp::CardSO
   cardImage: {fileID: 21300000, guid: 6a987c4e8035ad84497128cb96eb5d7c, type: 3}
-  cardText: +500 health
+  cardText: +50 health
   effectType: 1
-  effectValue: 500
+  effectValue: 50
+  isPercentage: 0
   isUnique: 0
   unlockLevel: 3

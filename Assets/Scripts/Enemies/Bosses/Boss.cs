@@ -12,17 +12,23 @@ public class Boss : MonoBehaviour
 
     [Header("Patrones de Ataque")]
     [SerializeField] private BossAttack[] attacks;
+    [Header("Vida")]
+    [SerializeField] private float maxHealth = 1000f; //a
 
+    private float currentHealth;
     private Transform player;
     private float attackTimer;
 
     public Transform Player => player;
 
-    private void Start() 
+    private void Start()
     {
-        GameObject playerObj =GameObject.FindGameObjectWithTag("Player");
+        currentHealth = maxHealth;
 
-        if (playerObj != null) player = playerObj.transform;
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+
+        if (playerObj != null)
+            player = playerObj.transform;
     }
 
     private void Update() //persigue al player
@@ -87,6 +93,24 @@ public class Boss : MonoBehaviour
         {
             proj.SetTarget(targetPosition);
         }
+    }
+    public void TakeDamage(float damage)
+    {
+        currentHealth -= damage;
+
+        Debug.Log("Boss HP: " + currentHealth);
+
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        Debug.Log("Boss derrotado");
+
+        Destroy(gameObject);
     }
 
     private void OnDestroy() //avisa al spawner que el boss murio

@@ -6,7 +6,8 @@ public class LobbingProjectile : BulletController
 {
     [SerializeField] float _angle;
     [SerializeField] float _explosionRange;
-    
+    //[SerializeField] private GameObject impactEffectPrefab; //a
+
     private Vector3 _startPos;
     private bool _drawExplosion;
 
@@ -39,14 +40,26 @@ public class LobbingProjectile : BulletController
         {
             _drawExplosion = true;
 
-            //Agregar feedback al instanciar particulas o algo :v
+            if (impactEffectPrefab != null) //a
+            {
+                Instantiate(impactEffectPrefab,transform.position,Quaternion.identity);
+            }
 
-            Collider[] enemies = Physics.OverlapSphere(transform.position, _explosionRange, _colliderLayer);
+            Collider[] enemies = Physics.OverlapSphere(transform.position,_explosionRange,_colliderLayer);
 
             for (int i = 0; i < enemies.Length; i++)
             {
-                if (enemies[i].TryGetComponent<Enemy>(out Enemy enemy)) enemy.TakeDamage(_damage);
+                if (enemies[i].TryGetComponent<Enemy>(out Enemy enemy)) //a
+                {
+                    enemy.TakeDamage(_damage);
+                }
+
+                if (enemies[i].TryGetComponent<Boss>(out Boss boss))
+                {
+                    boss.TakeDamage(_damage);
+                }
             }
+
             Destroy(gameObject);
         }
 

@@ -53,6 +53,14 @@ public class Enemy : MonoBehaviour
         30,
         50
     };
+    private int[] healthTable =
+{
+    50,
+    100,
+    150,
+    250,
+    350
+};
 
     private Transform player;
     private PlayerController playerController;
@@ -196,6 +204,15 @@ public class Enemy : MonoBehaviour
             Die();
         }
     }
+    public void SetLevel(int level)
+    {
+        enemyLevel = Mathf.Clamp(level, 0, damageTable.Length - 1);
+
+        damage = damageTable[enemyLevel];
+
+        Debug.Log("Enemy Level: " + enemyLevel +
+                 " Damage: " + damage);
+    }
 
     public void Die() //al morir...
     {
@@ -226,6 +243,7 @@ public class Enemy : MonoBehaviour
             experienceOrb.SetExperience(experienceReward);
         }
     }
+
 
     private void DropCoin()
     {

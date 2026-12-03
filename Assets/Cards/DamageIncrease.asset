@@ -13,10 +13,9 @@ MonoBehaviour:
   m_Name: DamageIncrease
   m_EditorClassIdentifier: Assembly-CSharp::CardSO
   cardImage: {fileID: 21300000, guid: 3457fd6dea37c904089b2407a21c1aac, type: 3}
-  cardText: +20% Damage
-  cardName: DamageBoost
+  cardText: +5% Damage
   effectType: 0
-  effectValue: 20
+  effectValue: 5
   isPercentage: 1
   isUnique: 0
   unlockLevel: 0

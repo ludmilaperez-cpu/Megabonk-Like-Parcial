@@ -37,10 +37,18 @@ public class TargettingSystem : MonoBehaviour
 
         foreach (Collider potentialTarget in enemies)
         {
-            if (potentialTarget.TryGetComponent<Enemy>(out Enemy enemy))
+            bool isValidTarget =
+            potentialTarget.TryGetComponent<Enemy>(out Enemy enemy)
+            || potentialTarget.TryGetComponent<Boss>(out Boss boss); //a
+
+            if (isValidTarget)
             {
-                Vector3 directionToTarget = potentialTarget.transform.position - currentPosition;
-                float directionToTargetSqr = directionToTarget.sqrMagnitude;
+                Vector3 directionToTarget =
+                    potentialTarget.transform.position - currentPosition;
+
+                float directionToTargetSqr =
+                    directionToTarget.sqrMagnitude;
+
                 if (directionToTargetSqr < closestDistanceSqr)
                 {
                     closestDistanceSqr = directionToTargetSqr;
@@ -51,8 +59,9 @@ public class TargettingSystem : MonoBehaviour
             }
         }
 
-        return bestTarget;
-    }
+        return bestTarget; //a
+    
+}
 
     private void OnDrawGizmosSelected()
     {
