@@ -69,7 +69,7 @@ public class WaveSpawner : MonoBehaviour
             Vector3 spawnPos = GetSpawnPositionOutsideView();
 
             Enemy enemyObj = EnemyFactory.Instance.GetObject(wave.enemyPrefab.GetComponent<Enemy>().enemyType); //instancia la orbe en donde murio el enemigo
-            enemyObj.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
+            enemyObj.transform.SetPositionAndRotation(spawnPos, Quaternion.identity);
 
             if (enemyObj != null)
             {
