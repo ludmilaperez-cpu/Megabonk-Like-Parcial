@@ -124969,7 +124969,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d3f1b2a8c4e4a5f9b6e0c1d2a3b4c5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MobileJumpButton
-  onlyOnMobile: 0
+  onlyOnMobile: 1
   player: {fileID: 0}
 --- !u!114 &1031562104
 MonoBehaviour:
@@ -187294,7 +187294,6 @@ MonoBehaviour:
   horizontalSensitivity: 180
   verticalSensitivity: 90
   invertVertical: 0
-  onlyOnMobile: 1
   onlyRightHalf: 0
 --- !u!1001 &1537743629
 PrefabInstance:
@@ -197923,7 +197922,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7046771356405687526, guid: 9f2495481d879914697f485d546c8d07, type: 3}
       propertyPath: onlyOnMobile
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7046771356405687526, guid: 9f2495481d879914697f485d546c8d07, type: 3}
       propertyPath: snapsToTouch

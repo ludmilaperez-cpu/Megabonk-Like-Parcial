@@ -21,6 +21,9 @@ using UnityEngine.EventSystems;
 ///
 /// Usa el Input viejo (Input.touches): Project Settings > Player > Active Input Handling = Both.
 /// </summary>
+// Corre antes que Cinemachine: asi el mismo frame en que apoya un dedo ya se apaga el control
+// del mouse y Cinemachine no llega a mover la camara con el dedo de la palanca
+[DefaultExecutionOrder(-200)]
 public class TouchCameraLook : MonoBehaviour
 {
     [Header("Camara")]
@@ -57,9 +60,11 @@ public class TouchCameraLook : MonoBehaviour
 #if ENABLE_LEGACY_INPUT_MANAGER
         int touchCount = Input.touchCount;
 
-        // En celular (o con Unity Remote) la camara la maneja este script, no Cinemachine
+        // Mientras haya dedos en pantalla la camara la maneja este script, no Cinemachine.
+        // Sin dedos (mouse en la PC) Cinemachine queda prendido como siempre.
+        // No se usa Application.isMobilePlatform: en el Editor con el Simulator da true y apagaba el mouse.
         if (mouseLookController != null)
-            mouseLookController.enabled = touchCount == 0 && !Application.isMobilePlatform;
+            mouseLookController.enabled = touchCount == 0;
 
         if (orbitalFollow == null) return;
 

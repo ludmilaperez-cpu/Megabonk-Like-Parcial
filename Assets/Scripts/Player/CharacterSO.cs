@@ -19,8 +19,8 @@ public class CharacterSO : ScriptableObject
     [Tooltip("Modelo del personaje (se muestra en la store y se pone en el Player)")]
     public GameObject skinPrefab;
 
-    [Tooltip("Prefab del arma con la que empieza. Si esta vacio usa el arma que ya tiene el Player en la escena")]
-    public GameObject weapon;
+    [Tooltip("Bala que dispara el GunController del Player con este personaje (Bullet o LobbingBullet)")]
+    public BulletType bulletType = BulletType.Bullet;
 
     [Tooltip("Cuantas monedas cuesta desbloquearlo en la store")]
     public float price = 50f;

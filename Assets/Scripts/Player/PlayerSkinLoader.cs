@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Va en el Player de la Main Scene. Al empezar pone el modelo y el arma del personaje
+/// Va en el Player de la Main Scene. Al empezar pone el modelo y la bala del arma del personaje
 /// que se eligio en la store (CharacterShop.GetSelected()).
 /// Si el Player ya tiene un modelo puesto en la escena (Default Model), el nuevo modelo
 /// toma su misma posicion, rotacion y escala, y el de la escena se apaga.
@@ -20,7 +20,7 @@ public class PlayerSkinLoader : MonoBehaviour
     [SerializeField] float modelScale = 1f;
 
     [Header("Arma")]
-    [Tooltip("Arma que ya tiene el Player en la escena. Se apaga si el personaje trae otra arma")]
+    [Tooltip("Arma del Player en la escena (con GunController). Se le setea la bala del personaje elegido")]
     [SerializeField] GameObject defaultWeapon;
 
     public CharacterSO Character { get; private set; }
@@ -81,9 +81,9 @@ public class PlayerSkinLoader : MonoBehaviour
 
     private void LoadWeapon()
     {
-        if (Character.weapon == null) return;
-
-        if (defaultWeapon != null) defaultWeapon.SetActive(false);
-        Instantiate(Character.weapon, transform).name = Character.weapon.name;
+        // El GunController dispara la bala del personaje elegido (Furrita: Bullet, FurritaAlien: LobbingBullet)
+        GunController gun = defaultWeapon != null ? defaultWeapon.GetComponentInChildren<GunController>(true) : GetComponentInChildren<GunController>(true);
+        if (gun != null) gun.BulletType = Character.bulletType;
+        else Debug.LogWarning("[PlayerSkinLoader] No se encontro un GunController en el Player para setear la bala");
     }
 }

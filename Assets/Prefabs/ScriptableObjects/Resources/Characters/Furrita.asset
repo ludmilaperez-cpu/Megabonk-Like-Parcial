@@ -17,7 +17,7 @@ MonoBehaviour:
   desc: Una gata que vino de la ciudad, las cosas se pusieron dificiles ahi pero
     gracias a una tia abuela muerta le cayo una granja encima
   skinPrefab: {fileID: 919132149155446097, guid: 63e31abdf75d7b347947e4bd45ea4fd4, type: 3}
-  weapon: {fileID: 0}
+  bulletType: 0
   price: 0
   unlockedByDefault: 1
   nameKey: ID_Furrita_Name

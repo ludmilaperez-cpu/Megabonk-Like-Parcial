@@ -10,6 +10,9 @@ public class GunController : WeaponController
 
     [SerializeField] BulletType _bulletType;
 
+    // Tipo de bala que dispara. Lo setea PlayerSkinLoader segun el personaje elegido en la store
+    public BulletType BulletType { get => _bulletType; set => _bulletType = value; }
+
     [Header("Audio")]
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private AudioClip _shootClip;

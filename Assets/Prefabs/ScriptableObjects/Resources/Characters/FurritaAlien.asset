@@ -17,7 +17,7 @@ MonoBehaviour:
   desc: 'Blip blop blop blerp blarp larp chaofan blow blew biladen blararp lup lup
     lup '
   skinPrefab: {fileID: 919132149155446097, guid: d20edffd37a92b542b3cf527491abfa5, type: 3}
-  weapon: {fileID: 0}
+  bulletType: 1
   price: 100
   unlockedByDefault: 0
   nameKey: ID_FurritaAlien_Name
