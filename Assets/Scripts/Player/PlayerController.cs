@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,7 +8,7 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(AudioSource))]
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IPlayerEvents
 {
     private Vector2 _input;         
     private Vector2 _keyboardInput;  
@@ -44,6 +45,8 @@ public class PlayerController : MonoBehaviour
     /// <summary>Daño actual respecto al base: 1 = sin mejoras, 1.5 = +50%.</summary>
     public float DamageMultiplier => _damage > 0f ? Damage / _damage : 1f;
 
+    public event Action OnModifyStats;
+
     public void ResetStats()
     {
         AttackSpeed = _attackSpeed;
@@ -78,6 +81,8 @@ public class PlayerController : MonoBehaviour
             case PlayerStat.Damage: Damage += delta; break;
             case PlayerStat.AttackSpeed: AttackSpeed += delta; break;
         }
+
+        OnModifyStats?.Invoke();
     }
 
     public bool IsDead { get; private set; }
@@ -93,7 +98,7 @@ public class PlayerController : MonoBehaviour
     {
         if (_audioSource == null || _hurtClip == null) return;
 
-        _audioSource.pitch = _randomizePitch? Random.Range(_pitchRange.x, _pitchRange.y): 1f;
+        _audioSource.pitch = _randomizePitch? UnityEngine.Random.Range(_pitchRange.x, _pitchRange.y): 1f;
 
         _audioSource.PlayOneShot(_hurtClip);
     }
