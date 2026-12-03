@@ -40,12 +40,12 @@ public class Enemy : MonoBehaviour
     [Header("Experience")]
     [SerializeField] private GameObject experienceOrbPrefab;
 
-    [SerializeField] private int experienceReward = 1500;
+    [SerializeField] private int experienceReward = 1000;
     [Header("Coins")]
     [SerializeField] private GameObject coinPrefab;
     [SerializeField]
     [Range(0f, 1f)]
-    private float experienceDropChance = 0.7f;
+    private float experienceDropChance = 0.6f;
 
     private int[] damageTable = //Look Up Table, almacena el daño segun el nivel del enemigo.
     {

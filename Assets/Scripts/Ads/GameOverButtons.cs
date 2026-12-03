@@ -19,8 +19,6 @@ public class GameOverButtons : MonoBehaviour
 
     public void WatchAd()
     {
-        Time.timeScale = 1f;
-
         Debug.Log("WatchAd pulsado. TimeScale = " + Time.timeScale);
 
         if (AdManager.instance != null)

@@ -119720,6 +119720,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1b2c3d4e5f60718293a4b5c6d7e8f70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCollector
+  _audioSource: {fileID: 990893871}
+  _coinClip: {fileID: 8300000, guid: ac64d0b5a9fce9c43819d55e2cfebeb8, type: 3}
+  _randomizePitch: 1
+  _pitchRange: {x: 0.95, y: 1.06}
 --- !u!82 &990893871
 AudioSource:
   m_ObjectHideFlags: 0
@@ -208007,8 +208011,8 @@ MonoBehaviour:
   _targettingSystem: {fileID: 532124919}
   _playerController: {fileID: 990893867}
   _bulletType: 1
-  _audioSource: {fileID: 0}
-  _shootClip: {fileID: 0}
+  _audioSource: {fileID: 1696501587}
+  _shootClip: {fileID: 8300000, guid: 2c3303a60d8638548a2a0435adcd7b87, type: 3}
   _randomizePitch: 1
   _pitchRange: {x: 0.94, y: 1.08}
 --- !u!82 &1696501587
