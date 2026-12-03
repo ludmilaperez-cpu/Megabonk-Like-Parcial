@@ -9,33 +9,37 @@ public class BulletFactory : MonoBehaviour
 
     [SerializeField] int _bulletCount;
 
-    Dictionary<PoolType, Pool<BulletController>> _objectPools;
+    Dictionary<BulletType, Pool<BulletController>> _objectPools;
+
+    private static GameObject _bulletEmptyHolder;
 
     private void Awake()
     {
         Instance = this;
 
-        _objectPools = new Dictionary<PoolType, Pool<BulletController>>();
+        _bulletEmptyHolder = new GameObject("Bullet Pool");
+
+        _objectPools = new Dictionary<BulletType, Pool<BulletController>>();
 
         foreach (var bPrefab in _bulletPrefabs)
         {
             _objectPools.TryAdd(bPrefab.bulletType, new Pool<BulletController>(() => Instantiate(bPrefab),
                                                                                 (bullet) => bullet.gameObject.SetActive(true),
                                                                                 (bullet) => bullet.gameObject.SetActive(false),
+                                                                                (bullet) => bullet.transform.SetParent(_bulletEmptyHolder.transform),
                                                                                 _bulletCount));
         }
     }
 
-    public BulletController GetObject(PoolType id)
+    public BulletController GetObject(BulletType id)
     {
         _objectPools.TryGetValue(id, out var pool);
         return pool.GetObject();
     }
 
-    public void ReturnObject(BulletController b, PoolType id)
+    public void ReturnObject(BulletController b, BulletType id)
     {
         _objectPools.TryGetValue(id, out var pool);
         pool.ReturnToPool(b);
     }
-
 }

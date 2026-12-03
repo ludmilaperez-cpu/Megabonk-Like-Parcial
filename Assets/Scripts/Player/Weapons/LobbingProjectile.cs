@@ -32,7 +32,7 @@ public class LobbingProjectile : BulletController
 
     protected override void OnDisable()
     {
-        base.OnDisable();
+        DisableSetup();
         _startPos = Vector3.zero;
     }
 
@@ -54,7 +54,7 @@ public class LobbingProjectile : BulletController
 
             if (impactEffectPrefab != null) //a
             {
-                Instantiate(impactEffectPrefab,transform.position,Quaternion.identity);
+                CollisionEffect();
             }
 
             Collider[] enemies = Physics.OverlapSphere(transform.position,_explosionRange,_colliderLayer);

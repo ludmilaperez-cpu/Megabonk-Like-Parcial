@@ -187,7 +187,7 @@ public class Enemy : MonoBehaviour
 
     private void OnDestroy()
     {
-        WaveSpawner waveSpawner = FindObjectOfType<WaveSpawner>();
+        WaveSpawner waveSpawner = FindFirstObjectByType<WaveSpawner>();
 
         if (waveSpawner != null && waveSpawner.currentWaveIndex < waveSpawner.waves.Length)
         {
@@ -222,6 +222,7 @@ public class Enemy : MonoBehaviour
 
         ItemDropper.TryDrop(transform.position); 
 
+        // CAMBIAR
         Destroy(gameObject);
     }
 
@@ -234,7 +235,10 @@ public class Enemy : MonoBehaviour
         if (experienceOrbPrefab == null)
             return;
 
-        GameObject orb = Instantiate(experienceOrbPrefab,transform.position,Quaternion.identity); //instancia la orbe en donde murio el enemigo
+        Object orb = ObjectFactory.Instance.GetObject(experienceOrbPrefab.GetComponent<Object>().objectType);
+        orb.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
+
+        /*GameObject orb = Instantiate(experienceOrbPrefab,transform.position,Quaternion.identity);*/ //instancia la orbe en donde murio el enemigo
 
         ExperienceOrb experienceOrb = orb.GetComponent<ExperienceOrb>(); //obtiene el componente ExperienceOrb para asignarle cuanta experiencia dara
 
@@ -252,7 +256,8 @@ public class Enemy : MonoBehaviour
             return;
 
         //instancia la moneda donde murio el enemigo
-        Instantiate(coinPrefab,transform.position,Quaternion.identity);
+        Object coin = ObjectFactory.Instance.GetObject(coinPrefab.GetComponent<Object>().objectType);
+        coin.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
 
         Debug.Log("El enemigo solto una moneda");
     }

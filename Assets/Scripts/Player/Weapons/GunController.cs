@@ -9,6 +9,8 @@ public class GunController : WeaponController
     [SerializeField] TargettingSystem _targettingSystem;
     [SerializeField] PlayerController _playerController;
 
+    [SerializeField] BulletType _bulletType;
+
     protected override void Start()
     {
         base.Start();
@@ -80,15 +82,10 @@ public class GunController : WeaponController
 
     private void SpawnBullet()
     {
-        //GameObject bullet = Instantiate(prefab, transform.position, Quaternion.identity);
-
-        BulletController bullet = BulletFactory.Instance.GetObject(prefab.GetComponent<BulletController>().bulletType);
+        BulletController bullet = BulletFactory.Instance.GetObject(_bulletType);
 
         bullet.transform.SetPositionAndRotation(this.transform.position, Quaternion.identity);
         bullet.SetupStats(this);
-
-        Debug.Log("Velocidad: " + speed);
-        Debug.Log("Daño: " + CurrentDamage);
 
         if (_targettingSystem.target != null)
         {

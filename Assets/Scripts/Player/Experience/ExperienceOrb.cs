@@ -1,8 +1,13 @@
 using UnityEngine;
 
-public class ExperienceOrb : MonoBehaviour
+public class ExperienceOrb : Object
 {
     private int experienceValue;
+
+    private void OnDisable()
+    {
+        experienceValue = 0;
+    }
 
     public void SetExperience(int value)
     {
@@ -22,7 +27,7 @@ public class ExperienceOrb : MonoBehaviour
 
             playerLevel.AddExperience(experienceValue); //suma exp al jugador 
 
-            Destroy(gameObject); //orbe desaparece al ser recogida
+            ObjectFactory.Instance.ReturnObject(this, objectType);
         }
     }
 }

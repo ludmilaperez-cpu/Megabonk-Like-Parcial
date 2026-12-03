@@ -456,6 +456,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6871818c764d2143a6817f51d657806, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coin
+  objectType: 1
+  minValue: 1
+  maxValue: 10
 --- !u!135 &-7540349525169651537
 SphereCollider:
   m_ObjectHideFlags: 0

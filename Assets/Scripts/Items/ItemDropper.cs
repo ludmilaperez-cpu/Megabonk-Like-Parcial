@@ -22,7 +22,7 @@ public static class ItemDropper
         ItemSO item = _pool[Random.Range(0, _pool.Count)];
         if (item.dropPrefab == null) return;
 
-        Object.Instantiate(item.dropPrefab, position + Vector3.up * SpawnHeight, Quaternion.identity);
+        UnityEngine.Object.Instantiate(item.dropPrefab, position + Vector3.up * SpawnHeight, Quaternion.identity);
         Debug.Log($"[ItemDropper] Solto {item.itemName} (chance {1f / _pool.Count:P0} entre {_pool.Count} items)");
     }
 }

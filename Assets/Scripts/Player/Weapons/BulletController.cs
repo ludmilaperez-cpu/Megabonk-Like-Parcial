@@ -4,36 +4,27 @@ using UnityEngine;
 public class BulletController : MonoBehaviour
 {
     [SerializeField] protected LayerMask _colliderLayer;
-    public PoolType bulletType;
+    public BulletType bulletType;
     [SerializeField] protected float _maxLifetime;
     [SerializeField] protected Transform _target;
     [SerializeField] protected float _hitRange;
     [SerializeField] protected GameObject impactEffectPrefab; //a
 
-    [SerializeField] protected float _speed;
-    [SerializeField] protected float _damage;
-    [SerializeField] protected Vector3 _direction;
+    protected float _speed;
+    protected float _damage;
+    protected Vector3 _direction;
 
     protected bool _canMove;
 
     protected virtual void StartSetup()
     {
+
         StartCoroutine(Shoot(_direction, _speed, _maxLifetime));
-    }
-
-    protected virtual void OnEnable()
-    {
-
     }
 
     protected virtual void OnDisable()
     {
-        StopAllCoroutines();
-        _speed = 0f;
-        _damage = 0f;
-        _direction = Vector3.zero;
-        _target = null;
-        _canMove = false;
+        DisableSetup();
     }
 
     protected virtual void Update()
@@ -43,7 +34,6 @@ public class BulletController : MonoBehaviour
             StartSetup();
             _canMove = false;
         }
-
 
         Collider[] colliderArray = Physics.OverlapSphere(transform.position, _hitRange, _colliderLayer);
 
@@ -63,14 +53,8 @@ public class BulletController : MonoBehaviour
 
             if (impactEffectPrefab != null)
             {
-                Instantiate(
-                    impactEffectPrefab,
-                    transform.position,
-                    Quaternion.identity
-                );
+                CollisionEffect();
             }
-
-            //Destroy(gameObject);
 
             BulletFactory.Instance.ReturnObject(this, bulletType);
         }
@@ -111,8 +95,23 @@ public class BulletController : MonoBehaviour
         }
 
         BulletFactory.Instance.ReturnObject(this, bulletType);
-        //Destroy(gameObject);
         yield return null;
+    }
+
+    protected virtual void CollisionEffect()
+    {
+        Object orb = ObjectFactory.Instance.GetObject(impactEffectPrefab.GetComponent<Object>().objectType);
+        orb.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
+    }
+
+    protected virtual void DisableSetup()
+    {
+        StopAllCoroutines();
+        _speed = 0f;
+        _damage = 0f;
+        _direction = Vector3.zero;
+        _target = null;
+        _canMove = false;
     }
 
     public void SetupStats(GunController gc)

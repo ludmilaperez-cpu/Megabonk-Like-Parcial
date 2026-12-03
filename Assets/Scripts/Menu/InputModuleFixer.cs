@@ -11,11 +11,11 @@ public static class InputModuleFixer
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Fix()
     {
-        foreach (var old in Object.FindObjectsByType<StandaloneInputModule>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (var old in UnityEngine.Object.FindObjectsByType<StandaloneInputModule>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
             GameObject go = old.gameObject;
             Debug.LogWarning($"[InputModuleFixer] '{go.name}' tenia StandaloneInputModule; lo reemplazo por InputSystemUIInputModule.", go);
-            Object.DestroyImmediate(old);
+            UnityEngine.Object.DestroyImmediate(old);
             if (go.GetComponent<InputSystemUIInputModule>() == null)
                 go.AddComponent<InputSystemUIInputModule>();
         }

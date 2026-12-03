@@ -85,7 +85,7 @@ public static class OpcionesGlobales
         Canvas canvas = canvasObject.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = short.MaxValue;
-        Object.DontDestroyOnLoad(canvasObject);
+        UnityEngine.Object.DontDestroyOnLoad(canvasObject);
 
         GameObject imageObject = new GameObject("Panel", typeof(RectTransform), typeof(Image));
         RectTransform rect = imageObject.GetComponent<RectTransform>();

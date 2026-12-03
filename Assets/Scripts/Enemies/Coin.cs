@@ -1,20 +1,22 @@
 using UnityEngine;
 
-public class Coin : MonoBehaviour
+public class Coin : Object
 {
     [SerializeField] int minValue = 1;
     [SerializeField] int maxValue = 10;   
 
     private int value;
 
-    private void Awake()
+    private void Update()
     {
-        value = Random.Range(minValue, maxValue + 1);
+        if (this.gameObject.activeSelf)
+        {
+            value = Random.Range(minValue, maxValue + 1);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        
         if (!other.CompareTag("Player"))
             return;
 
@@ -22,6 +24,6 @@ public class Coin : MonoBehaviour
         if (collector == null) collector = other.gameObject.AddComponent<PlayerCollector>();
         collector.AddCoins(value);
 
-        Destroy(gameObject);
+        ObjectFactory.Instance.ReturnObject(this, objectType);
     }
 }
