@@ -10,7 +10,9 @@ public class ItemDetailPanel : MonoBehaviour
     [Tooltip("Para traducir el nombre y la descripcion segun el idioma elegido")]
     [SerializeField] Localization localization;
 
-    ItemSO currentItem;
+    // Lo que se esta mostrando (claves de traduccion + texto de respaldo)
+    string nameKey, nameFallback, descKey, descFallback;
+    bool hasContent;
 
     private void Awake()
     {
@@ -29,7 +31,17 @@ public class ItemDetailPanel : MonoBehaviour
 
     public void Show(ItemSO item)
     {
-        currentItem = item;
+        Show(item.nameKey, item.itemName, item.descKey, item.desc);
+    }
+
+    // Sirve para cualquier cosa con nombre y descripcion (items, personajes...)
+    public void Show(string nameKey, string name, string descKey, string desc)
+    {
+        this.nameKey = nameKey;
+        nameFallback = name;
+        this.descKey = descKey;
+        descFallback = desc;
+        hasContent = true;
         Refresh();
         gameObject.SetActive(true);
     }
@@ -40,9 +52,9 @@ public class ItemDetailPanel : MonoBehaviour
     // o cuando cambia el idioma con el panel abierto.
     private void Refresh()
     {
-        if (currentItem == null) return;
-        nameText.text = Translate(currentItem.nameKey, currentItem.itemName);
-        descText.text = Translate(currentItem.descKey, currentItem.desc);
+        if (!hasContent) return;
+        nameText.text = Translate(nameKey, nameFallback);
+        descText.text = Translate(descKey, descFallback);
     }
 
     // Usa la traduccion si existe; si no, el texto que tiene el ScriptableObject

@@ -19,6 +19,7 @@ public class SaveManager
         public float coins;
         public List<UpgradeSave> upgrades = new List<UpgradeSave>();
         public List<string> unlockedItems = new List<string>();
+        public string selectedCharacter;   // id del CharacterSO elegido en la store (vacio = personaje base)
     }
 
     const string SAVE_FILE_NAME = "SaveData.json";

@@ -11,9 +11,17 @@ public class TextTranslation : MonoBehaviour
         _localization.OnUpdate += ChangeLang;
     }
 
-    void ChangeLang() 
+    // Si el objeto estaba apagado cuando se descargo la hoja (ej: el panel "Seleccionado"),
+    // se perdio el aviso de OnUpdate: al prenderse se traduce con el idioma actual
+    private void OnEnable()
     {
-        _myText.text = _localization.GetTranslate(_id);
+        ChangeLang();
+    }
+
+    void ChangeLang()
+    {
+        // Si la clave todavia no esta en la hoja, deja el texto que ya tiene el objeto
+        if (_localization.TryGetTranslate(_id, out var translated)) _myText.text = translated;
     }
     private void OnDestroy()
     {

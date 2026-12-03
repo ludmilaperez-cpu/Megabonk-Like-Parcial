@@ -15,6 +15,10 @@ public class GunController : WeaponController
     {
         base.Start();
 
+        // Si el arma viene de un prefab (arma del personaje) busca sus referencias en el Player
+        if (_playerController == null) _playerController = GetComponentInParent<PlayerController>();
+        if (_targettingSystem == null && _playerController != null) _targettingSystem = _playerController.GetComponentInChildren<TargettingSystem>();
+
         if (quantity > 1)
         {
             quantityUpdated = true;
