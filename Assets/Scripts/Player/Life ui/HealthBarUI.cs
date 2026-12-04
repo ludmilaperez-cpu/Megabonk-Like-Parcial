@@ -10,14 +10,9 @@ public class HealthBarUI : MonoBehaviour
 
     private void Update()
     {
-        float target =
-            player.CurrentHealth / player.MaxHealth;
+        float target =player.CurrentHealth / player.MaxHealth;
 
         healthFill.fillAmount =
-            Mathf.Lerp(
-                healthFill.fillAmount,
-                target,
-                smoothSpeed * Time.deltaTime
-            );
+            Mathf.Lerp(healthFill.fillAmount,target,smoothSpeed * Time.deltaTime);
     }
 }
