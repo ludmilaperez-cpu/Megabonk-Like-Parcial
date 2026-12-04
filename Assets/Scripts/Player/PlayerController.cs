@@ -29,7 +29,7 @@ public class PlayerController : MonoBehaviour, IPlayerEvents
 
     public float Speed { get; set; }
 
-    [SerializeField] float _maxHealth = 100f;
+    [SerializeField] float _maxHealth;
     public float MaxHealth { get; set; }
     public float CurrentHealth { get; set; }
 
@@ -127,6 +127,7 @@ public class PlayerController : MonoBehaviour, IPlayerEvents
 
     private void Awake()
     {
+        _maxHealth = RemoteConfigManager.Instance.baseMaxHealth;
         _charController = GetComponent<CharacterController>();
         _mainCamera = Camera.main;
         if (_joystick == null) _joystick = FindFirstObjectByType<Terresquall.VirtualJoystick>(FindObjectsInactive.Include);

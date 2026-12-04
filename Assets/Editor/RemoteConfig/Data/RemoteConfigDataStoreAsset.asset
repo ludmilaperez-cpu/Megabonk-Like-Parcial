@@ -12,13 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 469c24fdb3bd6431b92cc1465bd9166b, type: 3}
   m_Name: RemoteConfigDataStoreAsset
   m_EditorClassIdentifier: Unity.RemoteConfig.Editor::Unity.RemoteConfig.Editor.RemoteConfigDataStore
-  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"b4441d5a-75d4-4f22-bbae-dbd2b2d311eb\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"TestKey\",\r\n      \"type\": \"bool\",\r\n     
-    \"value\": false\r\n    }\r\n  }\r\n]"
-  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"b4441d5a-75d4-4f22-bbae-dbd2b2d311eb\"\r\n   
-    },\r\n    \"rs\": {\r\n      \"key\": \"TestKey\",\r\n      \"type\": \"bool\",\r\n     
-    \"value\": false\r\n    }\r\n  }\r\n]"
+  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"9ed424bd-e9d3-4ae4-b79e-840d07afafa1\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"coinMinValue\",\r\n      \"type\": \"int\",\r\n     
+    \"value\": 1\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
+    \"56efdc19-848d-429f-b89e-6153617c0a78\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"key\": \"coinMaxValue\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n   
+    }\r\n  }\r\n]"
+  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"9ed424bd-e9d3-4ae4-b79e-840d07afafa1\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"coinMinValue\",\r\n      \"type\": \"int\",\r\n     
+    \"value\": 1\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
+    \"56efdc19-848d-429f-b89e-6153617c0a78\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"key\": \"coinMaxValue\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n   
+    }\r\n  }\r\n]"
   _environments: "[\r\n  {\r\n    \"projectId\": \"0a367190-8d8e-4dcb-b1fe-1a5e54efb009\",\r\n   
     \"name\": \"production\",\r\n    \"id\": \"602534de-1882-4710-856f-277c84af8542\",\r\n   
     \"isDefault\": true,\r\n    \"createdAt\": \"2026-11-02T19:31:45Z\",\r\n    \"updatedAt\":
-    \"2026-11-02T19:31:45Z\"\r\n  }\r\n]"
+    \"2026-11-02T19:31:45Z\"\r\n  },\r\n  {\r\n    \"projectId\": \"0a367190-8d8e-4dcb-b1fe-1a5e54efb009\",\r\n   
+    \"name\": \"development\",\r\n    \"id\": \"5d90e738-af35-4353-b6d2-e3daa2755e65\",\r\n   
+    \"isDefault\": false,\r\n    \"createdAt\": \"2026-12-03T21:48:55Z\",\r\n   
+    \"updatedAt\": \"2026-12-03T21:48:55Z\"\r\n  }\r\n]"

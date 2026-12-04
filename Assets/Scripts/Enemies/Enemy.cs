@@ -38,7 +38,7 @@ public class Enemy : MonoBehaviour
     [Header("Experience")]
     [SerializeField] private GameObject experienceOrbPrefab;
 
-    [SerializeField] private int experienceReward = 1000;
+    [SerializeField] private int experienceReward;
     [Header("Coins")]
     [SerializeField] private GameObject coinPrefab;
     [SerializeField]
@@ -79,6 +79,11 @@ public class Enemy : MonoBehaviour
                           GameManager.instance.GetCurrentState() != GameManager.GameState.Playing;
 
         return player == null || playerController == null || playerController.IsDead || adShowing || notPlaying;
+    }
+
+    private void Awake()
+    {
+        experienceReward = RemoteConfigManager.Instance.experienceValue;
     }
 
     void StartSetup()

@@ -1,4 +1,6 @@
 using UnityEngine;
+using Unity.RemoteConfig;
+using Unity.Services.RemoteConfig;
 
 public class Coin : Object
 {
@@ -6,6 +8,12 @@ public class Coin : Object
     [SerializeField] int maxValue = 10;   
 
     private int value;
+
+    private void Awake()
+    {
+        minValue = RemoteConfigManager.Instance.coinMinValue;
+        maxValue = RemoteConfigManager.Instance.coinMaxValue;
+    }
 
     private void Update()
     {
