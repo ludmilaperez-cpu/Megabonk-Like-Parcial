@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
@@ -13,9 +14,9 @@ public class RemoteConfigManager : MonoBehaviour
     public float baseMaxHealth;
     public int coinMinValue, coinMaxValue;
     public int experienceValue;
-    public int maxStamina; // A
+    public int maxStamina;
     public int staminaCost; // A
-    public bool unlockSkinByDefault; // A
+    public bool isDoubleCoinDay;
 
     private void Awake()
     {
@@ -37,7 +38,7 @@ public class RemoteConfigManager : MonoBehaviour
         }
     }
 
-    async Task Start()
+    public async Task Start()
     {
         if (Utilities.CheckForInternetConnection())
         {
@@ -58,6 +59,6 @@ public class RemoteConfigManager : MonoBehaviour
         experienceValue = RemoteConfigService.Instance.appConfig.GetInt("experienceValue", 30);
         maxStamina = RemoteConfigService.Instance.appConfig.GetInt("maxStamina", 70);
         staminaCost = RemoteConfigService.Instance.appConfig.GetInt("staminaCost", 13);
-        unlockSkinByDefault = RemoteConfigService.Instance.appConfig.GetBool("unlockSkinByDefault", false);
+        isDoubleCoinDay = RemoteConfigService.Instance.appConfig.GetBool("isDoubleCoinDay", false);
     }
 }

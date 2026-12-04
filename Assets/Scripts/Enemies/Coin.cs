@@ -5,20 +5,27 @@ using Unity.Services.RemoteConfig;
 public class Coin : Object
 {
     [SerializeField] int minValue = 1;
-    [SerializeField] int maxValue = 10;   
+    [SerializeField] int maxValue = 10;
+
+    private float _coinMultiplier;
 
     private int value;
 
     private void Awake()
     {
-        minValue = RemoteConfigManager.Instance.coinMinValue;
-        maxValue = RemoteConfigManager.Instance.coinMaxValue;
+        
     }
 
     private void Update()
     {
         if (this.gameObject.activeSelf)
         {
+            minValue = RemoteConfigManager.Instance.coinMinValue;
+            maxValue = RemoteConfigManager.Instance.coinMaxValue;
+
+            if (RemoteConfigManager.Instance.isDoubleCoinDay) _coinMultiplier = 2;
+            else _coinMultiplier = 1;
+
             value = Random.Range(minValue, maxValue + 1);
         }
     }
@@ -30,7 +37,7 @@ public class Coin : Object
 
         var collector = other.GetComponentInParent<PlayerCollector>();
         if (collector == null) collector = other.gameObject.AddComponent<PlayerCollector>();
-        collector.AddCoins(value);
+        collector.AddCoins(value * _coinMultiplier);
 
         ObjectFactory.Instance.ReturnObject(this, objectType);
     }

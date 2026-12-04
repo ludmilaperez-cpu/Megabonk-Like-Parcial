@@ -12,18 +12,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 469c24fdb3bd6431b92cc1465bd9166b, type: 3}
   m_Name: RemoteConfigDataStoreAsset
   m_EditorClassIdentifier: Unity.RemoteConfig.Editor::Unity.RemoteConfig.Editor.RemoteConfigDataStore
-  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"9ed424bd-e9d3-4ae4-b79e-840d07afafa1\"\r\n   
+  _rsKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"11b488a3-b3b0-47c9-af5c-8e63d43c9ca8\"\r\n   
     },\r\n    \"rs\": {\r\n      \"key\": \"coinMinValue\",\r\n      \"type\": \"int\",\r\n     
     \"value\": 1\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"56efdc19-848d-429f-b89e-6153617c0a78\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"0b410c3b-e480-4ee6-af5d-4a144adae91f\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"coinMaxValue\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n   
-    }\r\n  }\r\n]"
-  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"9ed424bd-e9d3-4ae4-b79e-840d07afafa1\"\r\n   
+    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"1fffe938-e4a9-418e-bdd2-574b7598e540\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"experienceValue\",\r\n      \"type\":
+    \"int\",\r\n      \"value\": 30\r\n    }\r\n  },\r\n  {\r\n    \"metadata\":
+    {\r\n      \"entityId\": \"87a323bd-39f8-4385-8f48-6747af78ef0a\"\r\n    },\r\n   
+    \"rs\": {\r\n      \"key\": \"maxStamina\",\r\n      \"type\": \"int\",\r\n     
+    \"value\": 70\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
+    \"83635f33-15f3-4adf-ba05-e30069a5e5b7\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"key\": \"staminaCost\",\r\n      \"type\": \"int\",\r\n      \"value\": 13\r\n   
+    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"c2864ae1-99e3-4786-b613-617680b43e62\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"baseMaxHealth\",\r\n      \"type\": \"float\",\r\n     
+    \"value\": 100.0\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
+    \"2214bf77-f70e-410d-af47-8ab02479c180\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"key\": \"isDoubleCoinDay\",\r\n      \"type\": \"bool\",\r\n      \"value\":
+    false\r\n    }\r\n  }\r\n]"
+  _rsLastCachedKeyList: "[\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"11b488a3-b3b0-47c9-af5c-8e63d43c9ca8\"\r\n   
     },\r\n    \"rs\": {\r\n      \"key\": \"coinMinValue\",\r\n      \"type\": \"int\",\r\n     
     \"value\": 1\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
-    \"56efdc19-848d-429f-b89e-6153617c0a78\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"0b410c3b-e480-4ee6-af5d-4a144adae91f\"\r\n    },\r\n    \"rs\": {\r\n     
     \"key\": \"coinMaxValue\",\r\n      \"type\": \"int\",\r\n      \"value\": 10\r\n   
-    }\r\n  }\r\n]"
+    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"1fffe938-e4a9-418e-bdd2-574b7598e540\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"experienceValue\",\r\n      \"type\":
+    \"int\",\r\n      \"value\": 30\r\n    }\r\n  },\r\n  {\r\n    \"metadata\":
+    {\r\n      \"entityId\": \"87a323bd-39f8-4385-8f48-6747af78ef0a\"\r\n    },\r\n   
+    \"rs\": {\r\n      \"key\": \"maxStamina\",\r\n      \"type\": \"int\",\r\n     
+    \"value\": 70\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
+    \"83635f33-15f3-4adf-ba05-e30069a5e5b7\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"key\": \"staminaCost\",\r\n      \"type\": \"int\",\r\n      \"value\": 13\r\n   
+    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\": \"c2864ae1-99e3-4786-b613-617680b43e62\"\r\n   
+    },\r\n    \"rs\": {\r\n      \"key\": \"baseMaxHealth\",\r\n      \"type\": \"float\",\r\n     
+    \"value\": 100.0\r\n    }\r\n  },\r\n  {\r\n    \"metadata\": {\r\n      \"entityId\":
+    \"2214bf77-f70e-410d-af47-8ab02479c180\"\r\n    },\r\n    \"rs\": {\r\n     
+    \"key\": \"isDoubleCoinDay\",\r\n      \"type\": \"bool\",\r\n      \"value\":
+    false\r\n    }\r\n  }\r\n]"
   _environments: "[\r\n  {\r\n    \"projectId\": \"0a367190-8d8e-4dcb-b1fe-1a5e54efb009\",\r\n   
     \"name\": \"production\",\r\n    \"id\": \"602534de-1882-4710-856f-277c84af8542\",\r\n   
     \"isDefault\": true,\r\n    \"createdAt\": \"2026-11-02T19:31:45Z\",\r\n    \"updatedAt\":

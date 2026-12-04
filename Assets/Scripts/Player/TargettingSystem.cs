@@ -1,5 +1,3 @@
-using Mono.Cecil.Cil;
-using System.Threading;
 using UnityEngine;
 
 public class TargettingSystem : MonoBehaviour

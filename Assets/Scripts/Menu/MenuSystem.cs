@@ -7,10 +7,17 @@ public class MenuSystem : MonoBehaviour
     [SerializeField] private GameObject panelSeguro2;
     [SerializeField] private Pausa pausa;
 
+    private StaminaSystem _staminaSystem;
+
+    private void Awake()
+    {
+        _staminaSystem = FindAnyObjectByType<StaminaSystem>();
+    }
 
     public void Play()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        if (_staminaSystem.CanPlay())
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
     public void PlayTest()
     {
