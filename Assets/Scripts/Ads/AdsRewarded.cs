@@ -122,9 +122,7 @@ public class AdsRewarded : MonoBehaviour
         EventManager.RaiseCoinsChanged(
             SaveManager.LastLoadedGameData.coins + bonusCoins);
 
-        Debug.Log($"Reward obtenido. Monedas: {currentCoins} | " +
-                  $"Multiplicador: x{multiplier:F2} | " +
-                  $"Bonus: {bonusCoins:F0}");
+        Debug.Log($"Reward obtenido. Monedas: {currentCoins} | " +$"Multiplicador: x{multiplier:F2} | " +$"Bonus: {bonusCoins:F0}");
     }
 
     private void OnAdClosed(LevelPlayAdInfo adInfo)
