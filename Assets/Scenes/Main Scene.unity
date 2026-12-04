@@ -86505,7 +86505,7 @@ MonoBehaviour:
   experienceValue: 0
   maxStamina: 0
   staminaCost: 0
-  unlockSkinByDefault: 0
+  isDoubleCoinDay: 0
 --- !u!4 &692856707 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 992785887442622742, guid: 51b8cd9e64dc867439b7580243c9c6cf, type: 3}
@@ -96706,7 +96706,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &794185811
 RectTransform:
   m_ObjectHideFlags: 0

@@ -21,12 +21,12 @@ public class StaminaSystem : MonoBehaviour
     [SerializeField] TextMeshProUGUI _staminaText = null;
     [SerializeField] TextMeshProUGUI _timerText = null;
 
-    [SerializeField] string _titleNotif = "Full Stamina";
-    [SerializeField] string _textNotif = "Tenes la stamina full, volve a jugar conmigo :3";
-    [SerializeField] IconSelecter _smallIcon = IconSelecter.icon_reminder;
-    [SerializeField] IconSelecter _largeIcon = IconSelecter.icon_reminderbig;
-    TimeSpan timer;
-    int id;
+    //[SerializeField] string _titleNotif = "Full Stamina";
+    //[SerializeField] string _textNotif = "Tenes la stamina full, volve a jugar conmigo :3";
+    //[SerializeField] IconSelecter _smallIcon = IconSelecter.icon_reminder;
+    //[SerializeField] IconSelecter _largeIcon = IconSelecter.icon_reminderbig;
+    //TimeSpan timer;
+    //int id;
 
     bool _hasSetup;
 
@@ -57,8 +57,8 @@ public class StaminaSystem : MonoBehaviour
 
         if (_currentStamina < _maxStamina)
         {
-            timer = _nextStaminaTime - DateTime.Now;
-            DisplayNotif();
+            //timer = _nextStaminaTime - DateTime.Now;
+            //DisplayNotif();
         }
     }
 
@@ -116,7 +116,7 @@ public class StaminaSystem : MonoBehaviour
             yield return new WaitForEndOfFrame();
         }
 
-        if (id != 0) NotificationManager.Instance.CancelNotification(id);
+        //if (id != 0) NotificationManager.Instance.CancelNotification(id);
         _isRecharging = false;
     }
 
@@ -132,8 +132,8 @@ public class StaminaSystem : MonoBehaviour
             _currentStamina -= _staminaToUse;
             UpdateStamina();
 
-            if (id != 0 )NotificationManager.Instance.CancelNotification(id);
-            DisplayNotif();
+            //if (id != 0 )NotificationManager.Instance.CancelNotification(id);
+            //DisplayNotif();
 
             if (!_isRecharging)
             {
@@ -163,11 +163,11 @@ public class StaminaSystem : MonoBehaviour
         _timerText.text = timer.Minutes.ToString("00") + ":" + timer.Seconds.ToString("00");
     }
 
-    private void DisplayNotif()
-    {
-        id = NotificationManager.Instance.DisplayedNotification(_titleNotif, _textNotif, _smallIcon, _largeIcon,
-            AddDuration(DateTime.Now, ((_maxStamina - (_currentStamina) + 1) * _timeToRecharge) + 1 + (float)timer.TotalSeconds));
-    }
+    //private void DisplayNotif()
+    //{
+    //    id = NotificationManager.Instance.DisplayedNotification(_titleNotif, _textNotif, _smallIcon, _largeIcon,
+    //        AddDuration(DateTime.Now, ((_maxStamina - (_currentStamina) + 1) * _timeToRecharge) + 1 + (float)timer.TotalSeconds));
+    //}
 
     private void UpdateStamina()
     {
