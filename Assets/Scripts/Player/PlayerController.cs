@@ -136,14 +136,6 @@ public class PlayerController : MonoBehaviour, IPlayerEvents
         CurrentHealth = MaxHealth;
     }
 
-    private void OnGUI()
-    {
-        GUI.Label(new Rect(10, 10, 400, 25), $"Vida: {CurrentHealth} / {MaxHealth}");
-        GUI.Label(new Rect(10, 30, 400, 25), $"Velocidad: {Speed}");
-        GUI.Label(new Rect(10, 50, 400, 25), $"Daño: {Damage}");
-        GUI.Label(new Rect(10, 70, 400, 25), $"Vel. ataque: {AttackSpeed:0.00}");
-    }
-
     private void Update()
     {
         if (IsBlocked())

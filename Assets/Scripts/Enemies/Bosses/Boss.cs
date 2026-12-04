@@ -15,6 +15,16 @@ public class Boss : MonoBehaviour
     [Header("Vida")]
     [SerializeField] private float maxHealth = 1000f;
 
+    [Header("Gravedad")]
+    [SerializeField] private float _gravityMultiplier = 1f;
+    [SerializeField] private LayerMask _groundLayer;
+    private float _gravity = -9.81f;
+    private float _velocity;
+    private Vector3 _direction;
+    private bool _isGrounded;
+    private float _feetOffset;
+    private float _halfHeight;
+
     private float currentHealth;
     private Transform player;
     private float attackTimer;
@@ -38,6 +48,12 @@ public class Boss : MonoBehaviour
 
         if (playerObj != null)
             player = playerObj.transform;
+
+        if (_groundLayer.value == 0) _groundLayer = LayerMask.GetMask("Ground");
+
+        Bounds bounds = ModelUtils.GetBounds(transform);
+        _feetOffset = transform.position.y - bounds.min.y;
+        _halfHeight = Mathf.Max(bounds.extents.y, 0.5f);
     }
 
     private void Update()
@@ -46,6 +62,8 @@ public class Boss : MonoBehaviour
             return;
 
         MoveToPlayer();
+        ApplyGravity();
+        ApplyMovement();
 
         attackTimer += Time.deltaTime;
 
@@ -61,7 +79,7 @@ public class Boss : MonoBehaviour
         Vector3 direction = (player.position - transform.position).normalized;
         direction.y = 0f;
 
-        transform.position += direction * moveSpeed * Time.deltaTime;
+        _direction = direction;
 
         if (direction.sqrMagnitude > 0.01f)
         {
@@ -69,6 +87,44 @@ public class Boss : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
     }
+
+    private void ApplyGravity()
+    {
+        if (IsGrounded() && _velocity < 0f)
+        {
+            _velocity = -1f;
+        }
+        else
+        {
+            _velocity += _gravity * _gravityMultiplier * Time.deltaTime;
+        }
+
+        _direction.y = _velocity;
+    }
+
+    private void ApplyMovement()
+    {
+        Vector3 movement = _direction * moveSpeed * Time.deltaTime;
+        transform.position += new Vector3(movement.x, 0f, movement.z);
+
+        float feet = transform.position.y - _feetOffset;
+        Vector3 rayOrigin = new Vector3(transform.position.x, feet + _halfHeight, transform.position.z);
+
+        if (!Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, Mathf.Infinity, _groundLayer, QueryTriggerInteraction.Ignore))
+        {
+            _isGrounded = false;
+            _velocity = 0f;
+            return;
+        }
+
+        float newFeet = feet + movement.y;
+        _isGrounded = newFeet <= hit.point.y;
+        if (_isGrounded) newFeet = hit.point.y;
+
+        transform.position += Vector3.up * (newFeet - feet);
+    }
+
+    private bool IsGrounded() => _isGrounded;
 
     private void ExecuteRandomAttack()
     {

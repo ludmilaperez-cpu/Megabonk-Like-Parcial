@@ -2,11 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-/// <summary>
-/// Muestra un modelo 3D dentro de un RawImage de la UI. Crea una copia del modelo lejos de la escena,
-/// una camara que solo lo mira a el y una RenderTexture que se dibuja en el RawImage.
-/// Manteniendo apretado el mouse (o el dedo) y arrastrando, el modelo gira.
-/// </summary>
+
 [RequireComponent(typeof(RawImage))]
 public class SkinPreview : MonoBehaviour, IDragHandler
 {
@@ -19,7 +15,7 @@ public class SkinPreview : MonoBehaviour, IDragHandler
     [SerializeField] float fieldOfView = 30f;
     [SerializeField] Color background = new Color(0f, 0f, 0f, 0f);
 
-    // Cada preview usa su propio "escenario" lejos de todo, separado de los demas
+
     static readonly Vector3 StageOrigin = new Vector3(0f, -1000f, 0f);
     static int stageCount;
 

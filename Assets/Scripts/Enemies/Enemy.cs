@@ -72,6 +72,16 @@ public class Enemy : MonoBehaviour
     private ChaseStrategy chaseStrategy;
     private AttackStrategy attackStrategy;
 
+    [Header("Gravedad")]
+    [SerializeField] float _gravityMultiplier = 1f;
+    [SerializeField] LayerMask _groundLayer;
+    private float _gravity = -9.81f;
+    private float _velocity;
+    private Vector3 _direction;
+    private bool _isGrounded;
+    private float _feetOffset;
+    private float _halfHeight;
+
     private bool IsBlocked()
     {
         bool adShowing = AdsRewarded.Instance != null && AdsRewarded.Instance.IsAdShowing;
@@ -84,6 +94,12 @@ public class Enemy : MonoBehaviour
     private void Awake()
     {
         experienceReward = RemoteConfigManager.Instance.experienceValue;
+
+        if (_groundLayer.value == 0) _groundLayer = LayerMask.GetMask("Ground");
+
+        Bounds bounds = ModelUtils.GetBounds(transform);
+        _feetOffset = transform.position.y - bounds.min.y;
+        _halfHeight = Mathf.Max(bounds.extents.y, 0.5f);
     }
 
     void StartSetup()
@@ -99,6 +115,9 @@ public class Enemy : MonoBehaviour
         damage = damageTable[Mathf.Clamp(enemyLevel, 0, damageTable.Length - 1)];
 
         currentStrategy = chaseStrategy;
+
+        _velocity = 0f;
+        _isGrounded = false;
     }
 
     private void OnEnable()
@@ -111,8 +130,11 @@ public class Enemy : MonoBehaviour
         if (IsBlocked())
             return;
 
+        _direction = Vector3.zero;
         UpdateStrategy();
         currentStrategy?.Execute(this);
+        ApplyGravity();
+        ApplyMovement();
     }
 
     void UpdateStrategy()
@@ -131,7 +153,7 @@ public class Enemy : MonoBehaviour
         Vector3 finalDirection = (seekDirection + separationDirection).normalized;
         finalDirection.y = 0f;
 
-        transform.position += finalDirection * enemyData.moveSpeed * Time.deltaTime;
+        _direction = finalDirection;
 
         if (finalDirection.sqrMagnitude > 0.01f)
         {
@@ -256,6 +278,43 @@ public class Enemy : MonoBehaviour
             experienceOrb.SetExperience(experienceReward);
         }
     }
+    private void ApplyGravity()
+    {
+        if (IsGrounded() && _velocity < 0f)
+        {
+            _velocity = -1f;
+        }
+        else
+        {
+            _velocity += _gravity * _gravityMultiplier * Time.deltaTime;
+        }
+
+        _direction.y = _velocity;
+    }
+
+    private void ApplyMovement()
+    {
+        Vector3 movement = _direction * enemyData.moveSpeed * Time.deltaTime;
+        transform.position += new Vector3(movement.x, 0f, movement.z);
+
+        float feet = transform.position.y - _feetOffset;
+        Vector3 rayOrigin = new Vector3(transform.position.x, feet + _halfHeight, transform.position.z);
+
+        if (!Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, Mathf.Infinity, _groundLayer, QueryTriggerInteraction.Ignore))
+        {
+            _isGrounded = false;
+            _velocity = 0f;
+            return;
+        }
+
+        float newFeet = feet + movement.y;
+        _isGrounded = newFeet <= hit.point.y;
+        if (_isGrounded) newFeet = hit.point.y;
+
+        transform.position += Vector3.up * (newFeet - feet);
+    }
+
+    private bool IsGrounded() => _isGrounded;
 
     private void DropCoin()
     {
